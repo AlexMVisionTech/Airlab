@@ -1,0 +1,10 @@
+{
+  "description": "Explore AIRLAB’s AI security research, projects, insights, and partnerships, and connect with the African research institution advancing trusted AI.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
