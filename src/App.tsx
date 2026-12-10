@@ -7,13 +7,13 @@ const pageInfo: Record<string, PageInfo> = {
     eyebrow: "About AIRLAB",
     title: "African intelligence. Global responsibility.",
     intro:
-      "AIRLAB is a multidisciplinary research hub advancing the science, security and responsible application of artificial intelligence across Africa.",
+      "AIRLAB is a multidisciplinary research hub dedicated to advancing the science and application of artificial intelligence.",
   },
   "/who-we-are": {
     eyebrow: "Who we are",
     title: "A research institution built for Africa’s AI future.",
     intro:
-      "Based at the Kenya School of Government in Nairobi, we unite academia, government, industry and researchers around trusted AI adoption.",
+      "As AI continues to shape economies and societies, AIRLAB plays a critical role in ensuring that innovation is guided by research excellence, ethical responsibility, and long-term impact.",
   },
   "/leadership": {
     eyebrow: "Leadership & governance",
@@ -25,7 +25,7 @@ const pageInfo: Record<string, PageInfo> = {
     eyebrow: "AI research",
     title: "Transforming rigorous research into real-world impact.",
     intro:
-      "We conduct multidisciplinary research spanning foundational AI science and applied solutions, contributing to knowledge creation and measurable impact.",
+      "We conduct multidisciplinary research spanning foundational AI science and applied solutions, contributing to knowledge creation and real-world impact.",
   },
   "/ai-innovation": {
     eyebrow: "AI innovation",
@@ -69,16 +69,16 @@ const pageInfo: Record<string, PageInfo> = {
       "Connect with researchers, institutions, public agencies and technology leaders advancing secure and responsible AI.",
   },
   "/opportunities": {
-    eyebrow: "Opportunities",
-    title: "Do research that matters. With AIRLAB.",
+    eyebrow: "Careers & opportunities",
+    title: "Build the future of artificial intelligence.",
     intro:
-      "Fellowships, doctoral scholarships, innovation calls and internships — join the AIRLAB network working on Africa’s most pressing AI security questions.",
+      "Whether you are an experienced researcher, an early-career professional or a student looking to grow, AIRLAB offers an environment where talent thrives and innovation matters.",
   },
   "/events": {
     eyebrow: "Events & convenings",
-    title: "Convening Africa’s AI security community.",
+    title: "Convening Africa’s digital security community.",
     intro:
-      "Roundtables, workshops and symposia that connect researchers, policymakers and industry around secure, responsible AI.",
+      "Through Cyberweek Africa and sector gatherings, AIRLAB connects researchers, policymakers and industry around secure and responsible AI.",
   },
   "/contact": {
     eyebrow: "Contact AIRLAB",
@@ -88,48 +88,116 @@ const pageInfo: Record<string, PageInfo> = {
   },
 };
 
-const partnerLogos = [
-  { src: "/images/partners/ksg.png", alt: "Kenya School of Government" },
+// Verifiable institutional associations from airlab.africa.
+type HostInstitution = {
+  num: string;
+  src: string;
+  alt: string;
+  name: string;
+  role: string;
+  text: string;
+  href: string;
+};
+
+const hostInstitutions: HostInstitution[] = [
   {
+    num: "01.",
+    src: "/images/partners/cyberpro.webp",
+    alt: "Cyberpro Global",
+    name: "Cyberpro Global",
+    role: "Founding institution",
+    text: "We work to expand digital opportunities and strengthen online safety through education, cybersecurity awareness, and community-led programmes. Our focus is simple: help more people access, understand, and participate in the digital world with confidence.",
+    href: "https://cyberprofoundation.org",
+  },
+  {
+    num: "02.",
+    src: "/images/partners/ksg.png",
+    alt: "Kenya School of Government",
+    name: "Kenya School of Government",
+    role: "Host institution",
+    text: "The Kenya School of Government (KSG) and Cyberpro Global officially partnered to deliver cutting-edge training in cybersecurity, AI, and digital governance. This collaboration is set to drive innovative policy research, immersive simulated learning, and impactful knowledge exchange aimed at strengthening digital resilience across Africa’s public sector.",
+    href: "https://ksg.ac.ke/",
+  },
+  {
+    num: "03.",
     src: "/images/partners/micde.png",
     alt: "Ministry of Information, Communications and the Digital Economy",
+    name: "Ministry of Information, Communications & the Digital Economy",
+    role: "Founding institution",
+    text: "The Government has called for stronger collaboration among industry players, academia, development partners and policymakers to enhance cybersecurity and safeguard Africa’s growing digital economy.",
+    href: "https://ict.go.ke/kenya-rallies-partners-strengthen-cybersecurity-ahead-cyber-week-africa-2026",
   },
-  { src: "/images/partners/uon.png", alt: "University of Nairobi" },
-  { src: "/images/partners/nc4.png", alt: "National Computer and Cybercrimes Coordination Committee" },
-  { src: "/images/partners/partner-black.png", alt: "AIRLAB partner" },
+  {
+    num: "04.",
+    src: "/images/partners/uon.png",
+    alt: "University of Nairobi",
+    name: "University of Nairobi",
+    role: "Founding institution",
+    text: "The partnership between the University of Nairobi and CyberPro Global marks a significant step towards strengthening cybersecurity research, innovation, and education in Africa. We are optimistic about the successful establishment of the Cyber Security Research Centre.",
+    href: "https://vc.uonbi.ac.ke/news-and-media/collaboration/uon-partners-cyberpro-global-establish-cyber-security-research-center",
+  },
+  {
+    num: "05.",
+    src: "/images/partners/uok.webp",
+    alt: "University of Kigali",
+    name: "University of Kigali",
+    role: "Founding institution",
+    text: "The University of Kigali (UoK) has launched an Artificial Intelligence (AI) and Cybersecurity Training Centre to address critical digital skills gaps and equip students, professionals and organisations with practical expertise in emerging technologies.",
+    href: "https://uok.ac.rw/news/university-of-kigali-launches-ai-and-cybersecurity-training-centre-to-bridge-skills-gap/",
+  },
 ];
 
 const pillars = [
   {
+    title: "Government",
+    text: "Public institutions define critical operational questions: how to adopt AI safely, protect essential infrastructure and regulate emerging technologies. AIRLAB works with public institutions to help answer those questions and equip the leaders who act on them.",
+  },
+  {
     title: "Academia",
-    text: "Academic research forms the foundation of AIRLAB. Universities and research groups help surface emerging questions, deepen understanding and identify novel solutions.",
+    text: "Universities and research groups contribute scientific rigour through theory, careful experimentation and peer-reviewed methods. Interdisciplinary work connects computer science, data science, ethics, social sciences and policy to foundational and applied AI questions.",
   },
   {
     title: "Industry",
-    text: "Large and small organisations bring real-world experience of developing, deploying and securing AI — revealing pressures, threats and gaps that guide research focus and new capabilities.",
-  },
-  {
-    title: "Government",
-    text: "Public institutions collaborate with partners to translate AI security insight into tools, techniques and capabilities that strengthen national resilience.",
+    text: "Technology companies and infrastructure operators build and defend digital systems in practice. Their operational experience highlights real-world threats and helps translate laboratory research into deployable capability.",
   },
 ];
 
-const opportunityAreas = [
+// The six research areas as published on airlab.africa.
+const researchAreas = [
   {
-    title: "AI supply chain security",
-    text: "Pre-trained models and complex dependencies can introduce hidden risks. Strengthening supply chains supports safer, more trustworthy AI.",
+    title: "AI Security (AI Protecting AI)",
+    text: "Traditional cybersecurity approaches were largely designed around protecting users, devices, networks, applications and databases. AI introduces additional security considerations, including model integrity, training data protection, AI identities, system memory, automated decision-making and interactions between intelligent agents.",
   },
   {
-    title: "Agentic AI security",
-    text: "As AI systems gain more agency, they face greater exposure to misuse or attack. Strong security foundations help maintain trust in real-world use.",
+    title: "Quantum Computing & Post-Quantum Security",
+    text: "Unlike classical computers, which process information using bits, quantum computers use quantum bits, commonly known as qubits. Through quantum phenomena such as superposition and entanglement, these systems may offer significant computational advantages for selected scientific and industrial applications.",
   },
   {
-    title: "Secure compute & infrastructure",
-    text: "AI depends on secure compute, networks and access controls. Protecting these layers helps ensure AI systems operate safely, reliably and at scale.",
+    title: "Physical AI & Robotics",
+    text: "Artificial Intelligence is moving beyond digital applications and increasingly becoming part of the physical world. Physical AI refers to intelligent systems that can perceive their surroundings, interpret environmental information, make decisions and interact with the physical environment through machines, robots and connected devices.",
+  },
+  {
+    title: "Agentic AI",
+    text: "Artificial Intelligence is entering a new phase in which systems are no longer limited to responding to questions or generating content. Through agentic AI, intelligent systems can understand objectives, develop plans, make decisions, use digital tools and execute multi-step workflows with varying degrees of human supervision.",
+  },
+  {
+    title: "Digital Identity & Trust",
+    text: "Digital platforms now rely on identity systems to authenticate users, protect sensitive information and establish confidence in online transactions. However, the growing sophistication of identity fraud, impersonation, synthetic media and deepfakes is creating new challenges for digital trust.",
+  },
+  {
+    title: "Sovereign AI",
+    text: "As countries increasingly depend on AI platforms, cloud infrastructure, data services and large language models, questions surrounding technological ownership, data governance, infrastructure control and national digital independence are becoming more important.",
   },
 ];
 
 const insights = [
+  {
+    date: "27 Oct 2026",
+    category: "Event",
+    title: "Cyberweek Africa Expo and Conference 2026",
+    text: "Day 1 highlights from the Cyberweek Africa Expo and Conference 2026 — tackling cybersecurity, cyber crime and AI.",
+    href: "https://www.youtube.com/watch?v=s4Xs0P8nGnk",
+  },
   {
     date: "12 Jan 2026",
     category: "Responsible AI",
@@ -153,180 +221,35 @@ const insights = [
   },
 ];
 
-const researchInsights = [
+// The AIRLAB framework documents as published on airlab.africa.
+const frameworkDocs = [
   {
-    source: "AIRLAB & Kenya School of Government",
-    title: "Securing AI in Public Administration",
-    text: "Guidance for public institutions on governing AI risk across procurement, deployment and oversight.",
-    href: "/reports",
+    tag: "Governance",
+    title: "Our Internal Responsibility Matrix",
+    text: "Defines how accountability, ethics and operational excellence are embedded into every stage of our work — from research and development to deployment and impact.",
+    href: "https://www.airlab.africa/wp-content/uploads/2026/02/AIRLAB-IN-TERMS-OF-INTERNAL-RESPONSIBILITY-MATRIX.pdf",
   },
   {
-    source: "University of Nairobi",
-    title: "Adversarial Robustness in African-Language Models",
-    text: "Findings on the failure modes and attack surfaces of language models built for African contexts.",
-    href: "/reports",
-  },
-  {
-    source: "NC4 Kenya",
-    title: "Threat Landscape for National AI Infrastructure",
-    text: "An assessment of emerging threats to the compute, data and network layers underpinning national AI systems.",
-    href: "/reports",
-  },
-  {
-    source: "Ministry of ICT & Digital Economy",
-    title: "AI Readiness for the Digital Economy",
-    text: "How Kenya's digital economy can adopt AI with confidence — readiness, capability and policy foundations.",
-    href: "/reports",
-  },
-  {
-    source: "AIRLAB & University of Nairobi",
-    title: "Towards a Systematic Approach to AI Supply Chain Security",
-    text: "Securing the AI supply chain is foundational to organisational and societal resilience.",
-    href: "/reports",
-  },
-  {
-    source: "AIRLAB",
-    title: "Attacks to Resilience: AI in Critical Infrastructure",
-    text: "Exploring security risks from adversarial AI and AI adoption in critical national infrastructure.",
-    href: "/reports",
+    tag: "Framework",
+    title: "AIRLAB Relational Diagram",
+    text: "The relationships connecting research, governance and institutional action across the AIRLAB network.",
+    href: "https://www.airlab.africa/wp-content/uploads/2026/02/relational-diagram.pdf",
   },
 ];
 
-const opportunities = [
+// "What we offer" highlights from the AIRLAB careers page.
+const workOffers = [
   {
-    status: "Live",
-    logo: "/images/airlab-logo.png",
-    logoAlt: "AIRLAB",
-    posted: "12 January 2026",
-    deadline: "28 February 2027",
-    title: "AI Security Research Fellowship",
-    text: "A 12-month programme for early-career researchers to pursue threat-informed AI security research within AIRLAB, with mentorship and publication support.",
-    href: "/opportunities",
+    title: "Collaborative research culture",
+    text: "A collaborative, research-focused environment where ideas are encouraged, experimentation is valued, and learning never stops.",
   },
   {
-    status: "Live",
-    logo: "/images/partners/uon.png",
-    logoAlt: "University of Nairobi",
-    posted: "12 January 2026",
-    deadline: "15 March 2027",
-    title: "PhD Scholarships: Secure & Responsible AI",
-    text: "Fully funded doctoral positions with the University of Nairobi researching robustness, assurance and governance of AI systems in African settings.",
-    href: "/opportunities",
+    title: "Cutting-edge challenges",
+    text: "Opportunities to work on cutting-edge AI challenges with exposure to interdisciplinary and real-world projects.",
   },
   {
-    status: "Live",
-    logo: "/images/partners/ksg.png",
-    logoAlt: "Kenya School of Government",
-    posted: "2 February 2026",
-    deadline: "30 April 2027",
-    title: "Innovation Call: Securing Public-Sector AI",
-    text: "Grants and mentorship for teams building secure, responsible AI deployments across African public institutions.",
-    href: "/opportunities",
-  },
-  {
-    status: "Live",
-    logo: "/images/airlab-logo.png",
-    logoAlt: "AIRLAB",
-    posted: "2 February 2026",
-    deadline: "Rolling applications",
-    title: "Research Internship Programme",
-    text: "Three to six month placements giving students and recent graduates hands-on experience across AIRLAB research programmes.",
-    href: "/opportunities",
-  },
-  {
-    status: "Live",
-    logo: "/images/partners/micde.png",
-    logoAlt: "Ministry of Information, Communications and the Digital Economy",
-    posted: "2 February 2026",
-    deadline: "Rolling applications",
-    title: "Visiting Researcher Programme",
-    text: "Sabbatical and exchange placements for established researchers working on questions aligned with AIRLAB’s strategic focus areas.",
-    href: "/opportunities",
-  },
-  {
-    status: "Past",
-    logo: "/images/partners/nc4.png",
-    logoAlt: "National Computer and Cybercrimes Coordination Committee",
-    posted: "10 January 2026",
-    deadline: "31 May 2026",
-    title: "Community AI Security Literacy Grant",
-    text: "Funding for organisations raising awareness and capability in AI security among underserved communities across the region.",
-    href: "/opportunities",
-  },
-];
-
-const events = [
-  {
-    fullDate: "26 February 2026",
-    location: "Nairobi, Kenya",
-    status: "Past",
-    title: "Nairobi AI Security Roundtable",
-    text: "A closed-door roundtable bringing together government, industry and academia to examine emerging AI security risks.",
-    href: "/events",
-  },
-  {
-    fullDate: "14 March 2026",
-    location: "Lower Kabete, Kenya",
-    status: "Past",
-    title: "Responsible AI East Africa Workshop",
-    text: "A hands-on workshop on embedding fairness, transparency and accountability into public-sector AI deployment.",
-    href: "/events",
-  },
-  {
-    fullDate: "22 April 2026",
-    location: "Kigali, Rwanda",
-    status: "Past",
-    title: "AIRLAB at the Africa Cybersecurity Forum",
-    text: "AIRLAB convenes a session on securing national AI infrastructure with partners from across the continent.",
-    href: "/events",
-  },
-  {
-    fullDate: "9 June 2026",
-    location: "Nairobi, Kenya",
-    status: "Past",
-    title: "AI Security Research Symposium",
-    text: "Our annual symposium showcases research outputs, doctoral work and collaboration outcomes from the AIRLAB network.",
-    href: "/events",
-  },
-  {
-    fullDate: "25 February 2027",
-    location: "Nairobi, Kenya",
-    status: "Upcoming",
-    title: "Nairobi AI Security Roundtable 2027",
-    text: "The 2027 edition of our closed-door roundtable on emerging AI security risks, hosted with government and industry partners.",
-    href: "/events",
-  },
-  {
-    fullDate: "12 March 2027",
-    location: "Lower Kabete, Kenya",
-    status: "Upcoming",
-    title: "Responsible AI East Africa Workshop 2027",
-    text: "A hands-on workshop on embedding fairness, transparency and accountability into public-sector AI deployment.",
-    href: "/events",
-  },
-];
-
-const homeOpps = [
-  {
-    logo: "/images/partners/uon.png",
-    logoAlt: "University of Nairobi",
-    title: "PhD Opportunities",
-    text: "Fully funded doctoral positions researching robustness, assurance and governance of AI systems in African settings.",
-    href: "/opportunities",
-  },
-  {
-    logo: "/images/partners/ksg.png",
-    logoAlt: "Kenya School of Government",
-    title: "Research Fellowships",
-    text: "A 12-month residential fellowship for early-career researchers pursuing threat-informed AI security research.",
-    href: "/opportunities",
-  },
-  {
-    logo: "/images/partners/nc4.png",
-    logoAlt: "National Computer and Cybercrimes Coordination Committee",
-    title: "Innovation Calls",
-    text: "Grants and mentorship for teams building secure, responsible AI deployments across public institutions.",
-    href: "/opportunities",
+    title: "A connected ecosystem",
+    text: "Strong links with academia, industry, and public institutions — backed by a culture that values diversity, inclusion, and ethical innovation.",
   },
 ];
 
@@ -514,8 +437,8 @@ function Header() {
 }
 
 function HeroTitle() {
-  const words = "Advancing AI security for a resilient digital Africa.".split(" ");
-  const accent = new Set(["resilient", "digital", "Africa."]);
+  const words = "Advancing AI Research & Security for a Resilient Digital Africa.".split(" ");
+  const accent = new Set(["Resilient", "Digital", "Africa."]);
   return (
     <h1>
       {words.map((w, i) => (
@@ -556,7 +479,7 @@ function Home() {
   );
   const sliderStep = () => {
     const el = trackRef.current;
-    return el ? el.scrollWidth / researchInsights.length : 0;
+    return el ? el.scrollWidth / frameworkDocs.length : 0;
   };
   const moveSlider = (dir: number) => {
     const el = trackRef.current;
@@ -584,10 +507,15 @@ function Home() {
         </div>
         <div className="hero-grid">
           <div className="hero-content">
+            <p className="hero-eyebrow fade-item" style={{ animationDelay: "0.15s" }}>
+              <i className="hero-eyebrow-dot" aria-hidden="true" />
+              <span>Africa’s Premier AI Security Research Laboratory</span>
+            </p>
             <HeroTitle />
             <p className="hero-copy fade-item" style={{ animationDelay: "0.75s" }}>
-              Bringing together research, innovation and strategic partnerships to build secure,
-              trustworthy and responsible artificial intelligence for Africa and beyond.
+              Artificial Intelligence represents a transformative opportunity for Kenya and the
+              wider continent. However, its full potential from fintech to agriculture will only
+              be unlocked through adoption at scale.
             </p>
             <div className="button-row">
               <button
@@ -610,24 +538,39 @@ function Home() {
       </section>
       <section className="words section">
         <div className="container">
-          <h2>
-            AIRLAB brings together academia, industry and government to advance Africa’s leadership
-            in AI security research.
-          </h2>
+          <h2>The AI &amp; cybersecurity research laboratory.</h2>
+          <p className="words-copy">
+            The Artificial Intelligence Research Laboratory (AIRLAB), hosted at the Kenya School of
+            Government, is a collaborative research and innovation institution by Cyberpro Global.
+            We unite government, universities, industry and international research
+            institutions to advance trustworthy AI, strengthen national cybersecurity resilience,
+            build public-sector capability and translate scientific research into practical
+            solutions for Africa. We serve as a global hub for research and evidence led action on
+            inclusive and equitable approaches to the use and governance of AI technologies.
+          </p>
         </div>
       </section>
       <div className="dotted-wrap">
         <section className="partners section">
           <div className="container">
-            <h3>Partners</h3>
-            <div className="marquee">
-              <div className="marquee-track">
-                {[...partnerLogos, ...partnerLogos].map((logo, i) => (
-                  <div className="marquee-item" key={i}>
-                    <img src={logo.src} alt={logo.alt} loading="lazy" />
+            <h3>Our partners.</h3>
+            <div className="host-strip">
+              {hostInstitutions.map((org) => (
+                <div className="host-card" key={org.name}>
+                  <span className="host-num" aria-hidden="true">
+                    {org.num}
+                  </span>
+                  <img src={org.src} alt={org.alt} loading="lazy" />
+                  <div>
+                    <strong>{org.name}</strong>
+                    <span className="host-role">{org.role}</span>
                   </div>
-                ))}
-              </div>
+                  <p>{org.text}</p>
+                  <a className="host-link" href={org.href} target="_blank" rel="noreferrer">
+                    Read more
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -652,7 +595,7 @@ function Home() {
       </div>
       <section className="areas section">
         <div className="container">
-          <h3>Opportunity areas</h3>
+          <h3>Research areas</h3>
           <div className="areas-grid">
             <div className="areas-image">
               <img
@@ -662,7 +605,7 @@ function Home() {
               />
             </div>
             <div className="areas-list">
-              {opportunityAreas.map((item, i) => (
+              {researchAreas.map((item, i) => (
                 <div className={`acc-item ${openArea === i ? "is-open" : ""}`} key={item.title}>
                   <button
                     className="acc-trigger"
@@ -696,8 +639,8 @@ function Home() {
         />
         <div className="container">
           <div className="ri-head">
-            <h3>Research Insights</h3>
-            <p>Discover AIRLAB’s latest findings</p>
+            <h3>The AIRLAB framework</h3>
+            <p>Governance and strategy models that anchor how we work</p>
           </div>
           <div
             className="ri-slider"
@@ -705,18 +648,18 @@ function Home() {
             onScroll={() => {
               const el = trackRef.current;
               if (!el) return;
-              const step = el.scrollWidth / researchInsights.length;
-              setSlide(Math.min(researchInsights.length - 1, Math.round(el.scrollLeft / step)));
+              const step = el.scrollWidth / frameworkDocs.length;
+              setSlide(Math.min(frameworkDocs.length - 1, Math.round(el.scrollLeft / step)));
             }}
           >
             <div className="ri-track">
-              {researchInsights.map((item) => (
+              {frameworkDocs.map((item) => (
                 <button
                   className="ri-card"
                   key={item.title}
                   onClick={() => go(item.href)}
                 >
-                  <span className="ri-tag">{item.source}</span>
+                  <span className="ri-tag">{item.tag}</span>
                   <div className="ri-body">
                     <h4>{item.title}</h4>
                     <p>{item.text}</p>
@@ -734,7 +677,7 @@ function Home() {
           </div>
           <div className="ri-controls">
             <div className="ri-dots">
-              {researchInsights.map((_, i) => (
+              {frameworkDocs.map((_, i) => (
                 <button
                   key={i}
                   className={`ri-dot ${slide === i ? "is-active" : ""}`}
@@ -759,7 +702,11 @@ function Home() {
             </div>
           </div>
           <div className="ri-bottom">
-            <p>Academia and innovation work together</p>
+            <p>
+              By fostering a trusted ecosystem for collaboration, AIRLAB aims to protect Kenya’s
+              critical infrastructure while unlocking the full economic potential of safe, secure
+              Artificial Intelligence across the continent.
+            </p>
             <LearnMore light onClick={() => go("/ai-research")} />
           </div>
         </div>
@@ -767,29 +714,29 @@ function Home() {
       <section className="lo-section section">
         <div className="container">
           <div className="lo-head">
-            <h3>Live opportunities</h3>
-            <p>Work with leading institutions on the pressing challenges.</p>
+            <h3>Working at AIRLAB</h3>
+            <p>Driven by curiosity, collaboration, and impact.</p>
           </div>
           <div className="lo-grid">
-            {homeOpps.map((item) => (
+            {workOffers.map((item, i) => (
               <article className="lo-card" key={item.title}>
-                <div className="lo-logo">
-                  <img src={item.logo} alt={item.logoAlt} loading="lazy" />
-                </div>
+                <span className="lo-num" aria-hidden="true">
+                  0{i + 1}
+                </span>
                 <div className="lo-body">
                   <h4>{item.title}</h4>
                   <p>{item.text}</p>
                 </div>
                 <div className="lo-learn">
-                  <LearnMore onClick={() => go(item.href)} />
+                  <LearnMore onClick={() => go("/careers")} />
                 </div>
               </article>
             ))}
           </div>
           <div className="lo-bottom">
-            <p>See all fellowship &amp; PhD opportunities</p>
-            <button className="lasr-btn" onClick={() => go("/opportunities")}>
-              Browse all
+            <p>Explore what it means to work at AIRLAB</p>
+            <button className="lasr-btn" onClick={() => go("/careers")}>
+              View careers
             </button>
           </div>
         </div>
@@ -968,29 +915,33 @@ const pathways: Record<string, [string, string][]> = {
   "/about": [
     [
       "Our mission",
-      "Advance AI security for a resilient digital Africa through research, responsible innovation and strategic partnership.",
+      "Advance cutting-edge artificial intelligence research and translate it into solutions that benefit society, industry, and public institutions.",
     ],
     [
       "Our vision",
-      "An Africa that confidently shapes, secures and benefits from the future of artificial intelligence.",
+      "AIRLAB aspires to be a leading AI research laboratory recognised for excellence, integrity, and real-world impact.",
     ],
     [
       "Our approach",
-      "Multidisciplinary, evidence-led and grounded in the needs of institutions and communities.",
+      "We integrate perspectives from computer science, data science, ethics, social sciences, and policy.",
     ],
   ],
   "/who-we-are": [
     [
-      "Research-led",
-      "Scientific rigour and multidisciplinary inquiry are the foundation of everything we do.",
+      "Insight to Light",
+      "Uncover deep insights from data and experiences, transforming information into innovative actions that deliver practical value and breakthroughs.",
     ],
     [
-      "Africa-centred",
-      "Our work addresses African realities while contributing to global knowledge and standards.",
+      "Drive Inspired Impact",
+      "Inspire through action, creating positive change in communities and driving sustainable impact with purpose and passion.",
     ],
     [
-      "Collaborative",
-      "We create the conditions for academia, government and industry to solve complex problems together.",
+      "Lead With Integrity",
+      "Guide with honesty and integrity, building trust and respect to establish a strong foundation for long-term success.",
+    ],
+    [
+      "Grow by Growing Others",
+      "Elevate yourself by empowering others, sharing knowledge, and fostering growth to achieve collective progress.",
     ],
   ],
   "/leadership": [
@@ -1010,15 +961,19 @@ const pathways: Record<string, [string, string][]> = {
   "/ai-research": [
     [
       "Scientific rigour",
-      "Strong theoretical foundations, robust experimentation and peer-reviewed methods.",
+      "All research is grounded in strong theoretical foundations, robust experimentation, and peer-reviewed methodologies.",
     ],
     [
       "Interdisciplinary collaboration",
-      "Computer science, data science, ethics, social science and policy.",
+      "We integrate perspectives from computer science, data science, ethics, social sciences, and policy.",
+    ],
+    [
+      "Responsible AI",
+      "Safety, fairness, explainability, and accountability are embedded into our research from the outset.",
     ],
     [
       "Impact orientation",
-      "Research designed to inform practice, influence policy and enable deployment.",
+      "Our research is designed to inform practice, influence policy, and enable real-world deployment.",
     ],
   ],
   "/ai-innovation": [
@@ -1091,34 +1046,6 @@ const pathways: Record<string, [string, string][]> = {
       "Test and translate responsible AI solutions in real-world environments.",
     ],
   ],
-  "/opportunities": [
-    [
-      "Open to African talent",
-      "We prioritise researchers and teams working on African contexts and challenges.",
-    ],
-    [
-      "Mentored research",
-      "Every placement pairs participants with senior AIRLAB researchers and partners.",
-    ],
-    [
-      "Pathways to impact",
-      "Outputs feed publications, policy guidance and real-world deployment.",
-    ],
-  ],
-  "/events": [
-    [
-      "Curated convenings",
-      "Small, focused gatherings designed for genuine exchange, not spectacle.",
-    ],
-    [
-      "Cross-sector dialogue",
-      "Government, academia, industry and civil society in the same room.",
-    ],
-    [
-      "Open participation",
-      "Most events are open to the AIRLAB network — subscribe for invitations.",
-    ],
-  ],
 };
 
 function StandardPage({ path }: { path: string }) {
@@ -1137,13 +1064,24 @@ function StandardPage({ path }: { path: string }) {
           <h2>
             {path === "/careers"
               ? "Research with purpose. Grow with a community."
-              : "Excellence in research. Responsibility in practice."}
+              : path === "/about"
+                ? "Why AIRLAB matters."
+                : "Excellence in research. Responsibility in practice."}
           </h2>
-          <p>
-            AIRLAB brings technical expertise together with institutional knowledge and societal
-            context. This is how we produce research that is rigorous, relevant and ready to create
-            impact.
-          </p>
+          {path === "/about" ? (
+            <p>
+              As AI continues to shape economies and societies, AIRLAB plays a critical role in
+              ensuring that innovation is guided by research excellence, ethical responsibility,
+              and long-term impact. We work to ensure that artificial intelligence remains a tool
+              for progress — enhancing human potential rather than replacing it.
+            </p>
+          ) : (
+            <p>
+              AIRLAB brings technical expertise together with institutional knowledge and societal
+              context. This is how we produce research that is rigorous, relevant and ready to
+              create impact.
+            </p>
+          )}
         </div>
         <div className="container tiles-grid">
           {items.map(([title, text], i) => (
@@ -1343,179 +1281,67 @@ function NewsPage({ info }: { info: PageInfo }) {
 }
 
 function OpportunitiesPage({ info }: { info: PageInfo }) {
-  const [live, setLive] = useState(true);
-  const [past, setPast] = useState(true);
-  const [slide, setSlide] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const featured = opportunities.slice(0, 3);
-  const filtered = opportunities.filter(
-    (item) => (live && item.status === "Live") || (past && item.status === "Past"),
-  );
-  const sliderStep = () => {
-    const el = trackRef.current;
-    return el ? el.scrollWidth / featured.length : 0;
-  };
-  const moveSlider = (dir: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollTo({ left: el.scrollLeft + dir * sliderStep(), behavior: "smooth" });
-  };
-  const goToSlide = (i: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollTo({ left: i * sliderStep(), behavior: "smooth" });
-  };
+  // "What we offer" — from the AIRLAB careers page.
+  const offers = [
+    "A collaborative, research-focused environment",
+    "Opportunities to work on cutting-edge AI challenges",
+    "Exposure to interdisciplinary and real-world projects",
+    "Strong links with academia, industry, and public institutions",
+    "A culture that values diversity, inclusion, and ethical innovation",
+  ];
+  // The AIRLAB hiring process, as published on the careers page.
+  const steps: [string, string][] = [
+    ["Tell us about yourself", "Share your skills and aspirations with the AIRLAB team."],
+    ["Select your position", "Choose a role that matches your skills and career goals."],
+    ["Panel interview", "Meet with senior team members for an in-depth assessment."],
+    ["Review & selection", "Final evaluation and selection of successful applicants."],
+  ];
   return (
     <main>
-      <section className="pg-hero opp-hero">
-        <img
-          className="pg-hero-bg"
-          src="/images/computing-research.webp"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-        />
-        <div className="container pg-hero-inner">
-          <h1>{info.title}</h1>
-          <p>{info.intro}</p>
-        </div>
-        <div className="container opp-slider-wrap">
-          <div
-            className="opp-slider"
-            ref={trackRef}
-            onScroll={() => {
-              const el = trackRef.current;
-              if (!el) return;
-              const step = el.scrollWidth / featured.length;
-              setSlide(Math.min(featured.length - 1, Math.round(el.scrollLeft / step)));
-            }}
-          >
-            <div className="opp-track">
-              {featured.map((item) => (
-                <article className="opp-slide" key={item.title}>
-                  <h4>{item.title}</h4>
-                  <p>{item.text}</p>
-                  <div className="opp-slide-learn">
-                    <LearnMore light onClick={() => go("/contact")}>
-                      Express interest
-                    </LearnMore>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-          <div className="ri-controls">
-            <div className="ri-dots">
-              {featured.map((_, i) => (
-                <button
-                  key={i}
-                  className={`ri-dot ${slide === i ? "is-active" : ""}`}
-                  onClick={() => goToSlide(i)}
-                  aria-label={`Go to slide ${i + 1}`}
-                />
-              ))}
-            </div>
-            <div className="ri-arrows">
-              <button className="ri-arrow" onClick={() => moveSlider(-1)} aria-label="Previous">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 5 5 12l7 7" />
-                  <path d="M5 12h14" />
-                </svg>
-              </button>
-              <button className="ri-arrow" onClick={() => moveSlider(1)} aria-label="Next">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m12 5 7 7-7 7" />
-                  <path d="M19 12H5" />
-                </svg>
-              </button>
-            </div>
-          </div>
-          <p className="opp-slider-bottom">
-            Academia, industry, and government work together
-          </p>
-        </div>
-      </section>
-      <section className="section partners">
+      <PageHero info={info} />
+      <section className="section">
         <div className="container">
-          <h3>Partners</h3>
-          <div className="marquee">
-            <div className="marquee-track">
-              {[...partnerLogos, ...partnerLogos].map((logo, i) => (
-                <div className="marquee-item" key={i}>
-                  <img src={logo.src} alt={logo.alt} loading="lazy" />
-                </div>
-              ))}
-            </div>
+          <div className="phd-head">
+            <h3>Working at AIRLAB</h3>
+            <p>
+              At AIRLAB (Artificial Intelligence Research Laboratory), we are driven by curiosity,
+              collaboration, and impact. Our people are at the heart of our research — exploring
+              new ideas, pushing boundaries, and shaping the future of artificial intelligence in
+              ways that are responsible, ethical, and meaningful.
+            </p>
+          </div>
+          <div className="offer-grid">
+            {offers.map((offer) => (
+              <div className="offer-item" key={offer}>
+                <svg className="offer-check" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M5 10.5 8.5 14 15 6.5" />
+                </svg>
+                <span>{offer}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
       <section className="section">
         <div className="container">
           <div className="phd-head">
-            <h3>Recruitment Opportunities</h3>
-            <p>
-              AIRLAB works with partner universities to support doctoral programmes in AI security
-              research, and advertises open roles where additional expertise is needed to deliver
-              priority research and innovation activities.
-            </p>
+            <h3>Selection process</h3>
+            <p>How we hire at AIRLAB.</p>
           </div>
-          <div className="filter-radios is-horizontal">
-            <button
-              className={`filter-pill ${live ? "is-active" : ""}`}
-              onClick={() => setLive(!live)}
-              aria-pressed={live}
-            >
-              <i />
-              <span>Live opportunities</span>
-            </button>
-            <button
-              className={`filter-pill ${past ? "is-active" : ""}`}
-              onClick={() => setPast(!past)}
-              aria-pressed={past}
-            >
-              <i />
-              <span>Past opportunities</span>
-            </button>
-          </div>
-          <div className="phd-list">
-            {filtered.map((item) => (
-              <article className="phd-item" key={item.title}>
-                <div className="phd-logo">
-                  <img src={item.logo} alt={item.logoAlt} loading="lazy" />
-                </div>
-                <div className="phd-content">
-                  <span
-                    className={`event-tag ${
-                      item.status === "Past" ? "is-past" : "is-upcoming"
-                    }`}
-                  >
-                    {item.status} Opportunity
-                  </span>
-                  <div className="phd-text">
-                    <h4>{item.title}</h4>
-                    <p>{item.text}</p>
-                  </div>
-                  <LearnMore onClick={() => go("/contact")}>Express interest</LearnMore>
-                </div>
-                <div className="phd-dates">
-                  <div className="opp-date-set">
-                    <span>Date posted</span>
-                    <p className="phd-date">
-                      <i className="phd-dot" />
-                      {item.posted}
-                    </p>
-                  </div>
-                  <div className="opp-date-set">
-                    <span>Application deadline</span>
-                    <p className="phd-date">
-                      <i className="phd-dot" />
-                      {item.deadline}
-                    </p>
-                  </div>
-                </div>
-                <i className="grey-bg" aria-hidden="true" />
+          <div className="tiles-grid">
+            {steps.map(([title, text], i) => (
+              <article className="tile" key={title}>
+                <span>Step 0{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
               </article>
             ))}
+          </div>
+          <div className="lo-bottom">
+            <p>Interested in working with AIRLAB?</p>
+            <button className="lasr-btn" onClick={() => go("/contact")}>
+              Enquire about opportunities
+            </button>
           </div>
         </div>
       </section>
@@ -1525,84 +1351,48 @@ function OpportunitiesPage({ info }: { info: PageInfo }) {
 }
 
 function EventsPage({ info }: { info: PageInfo }) {
-  const [sortField, setSortField] = useState<SortField>("date");
-  const [sortAsc, setSortAsc] = useState(false);
-  const [status, setStatus] = useState<"all" | "Upcoming" | "Past">("all");
-  const filtered = events.filter((item) => status === "all" || item.status === status);
-  const sortedEvents = sortItems(filtered, sortField, sortAsc, (item) =>
-    new Date(item.fullDate).getTime(),
-  );
   return (
     <main>
       <PageHero info={info} />
       <section className="section">
         <div className="container">
           <div className="news-head">
-            <h3>AIRLAB events</h3>
-            <SortDropdown
-              field={sortField}
-              asc={sortAsc}
-              onSort={(field, asc) => {
-                setSortField(field);
-                setSortAsc(asc);
-              }}
-            />
+            <h3>Upcoming convening</h3>
           </div>
-          <div className="events-grid">
-            <div className="events-filter">
-              <h4>Filter</h4>
-              <div className="filter-radios">
-                <button
-                  className={`filter-pill ${status === "Upcoming" ? "is-active" : ""}`}
-                  onClick={() => setStatus(status === "Upcoming" ? "all" : "Upcoming")}
-                  aria-pressed={status === "Upcoming"}
-                >
-                  <i />
-                  <span>Upcoming Events</span>
-                </button>
-                <button
-                  className={`filter-pill ${status === "Past" ? "is-active" : ""}`}
-                  onClick={() => setStatus(status === "Past" ? "all" : "Past")}
-                  aria-pressed={status === "Past"}
-                >
-                  <i />
-                  <span>Past Events</span>
-                </button>
-              </div>
+          <div className="events-list-wrap">
+            <div className="events-list">
+              <article className="event-item">
+                <div className="event-item-content">
+                  <div className="event-item-header">
+                    <span className="event-tag is-upcoming">Upcoming</span>
+                    <h4>Cyberweek Africa 2027</h4>
+                    <p>
+                      International Conference on Policy, Strategy &amp; Capacity Building. Over
+                      four days, delegates engage with insights spanning cybersecurity automation,
+                      AI governance, data trust, post-quantum cryptography, agentic AI, robotics
+                      and the skills organisations need to build next.
+                    </p>
+                  </div>
+                  <LearnMore onClick={() => go("https://www.cyberweekafrica.com/")}>
+                    Visit Cyberweek Africa
+                  </LearnMore>
+                </div>
+                <div className="event-dates">
+                  <div className="event-date-block">
+                    <span>Year</span>
+                    <p>2027</p>
+                  </div>
+                  <div className="event-date-block">
+                    <span>Location</span>
+                    <p>Nairobi, Kenya</p>
+                  </div>
+                </div>
+                <i className="grey-bg" aria-hidden="true" />
+              </article>
             </div>
-            <div className="events-list-wrap">
-              <div className="events-list">
-                {sortedEvents.map((item) => (
-                  <article className="event-item" key={item.title}>
-                    <div className="event-item-content">
-                      <div className="event-item-header">
-                        <span
-                          className={`event-tag ${
-                            item.status === "Past" ? "is-past" : "is-upcoming"
-                          }`}
-                        >
-                          {item.status} Events
-                        </span>
-                        <h4>{item.title}</h4>
-                        <p>{item.text}</p>
-                      </div>
-                      <LearnMore onClick={() => go("/contact")}>Register interest</LearnMore>
-                    </div>
-                    <div className="event-dates">
-                      <div className="event-date-block">
-                        <span>Date</span>
-                        <p>{item.fullDate}</p>
-                      </div>
-                      <div className="event-date-block">
-                        <span>Location</span>
-                        <p>{item.location}</p>
-                      </div>
-                    </div>
-                    <i className="grey-bg" aria-hidden="true" />
-                  </article>
-                ))}
-              </div>
-            </div>
+          </div>
+          <div className="lo-bottom">
+            <p>AIRLAB convenes its network through Cyberweek Africa.</p>
           </div>
         </div>
       </section>
@@ -1654,6 +1444,14 @@ function ContactPage({ info }: { info: PageInfo }) {
                 <a className="contact-link" href="tel:+254748748748">
                   +254 (0) 748 748 748
                 </a>
+              </div>
+              <div className="contact-block">
+                <span>Working hours</span>
+                <p>
+                  Mon – Sat: 8:00am – 6:00pm
+                  <br />
+                  Holidays: Closed
+                </p>
               </div>
             </div>
           </div>
@@ -1729,10 +1527,10 @@ function Footer() {
             </div>
           </div>
           <div>
-            <h3 className="footer-title">Opportunities</h3>
+            <h3 className="footer-title">Network</h3>
             <div className="footer-group">
               {[
-                ["PhD recruitment", "/opportunities"],
+                ["Careers", "/careers"],
                 ["News", "/news"],
                 ["Events", "/events"],
                 ["Contact", "/contact"],
@@ -1748,7 +1546,10 @@ function Footer() {
       </div>
       <div className="container footer-divider" />
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} AIRLAB. All rights reserved.</span>
+        <span>
+          © {new Date().getFullYear()} AIRLAB. An initiative of Cyberpro Global. All
+          rights reserved.
+        </span>
         <div className="footer-legal">
           <button onClick={() => go("/reports")}>Privacy Policy</button>
           <button onClick={() => go("/reports")}>Terms of use</button>
@@ -1768,7 +1569,7 @@ export default function App() {
   useEffect(() => {
     document.title =
       path === "/"
-        ? "AIRLAB Africa | AI Security Research Laboratory"
+        ? "AIRLAB Africa | Artificial Intelligence Research Laboratory"
         : `${pageInfo[path]?.eyebrow || "AIRLAB"} | AIRLAB Africa`;
   }, [path]);
   return (
