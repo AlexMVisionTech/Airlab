@@ -90,7 +90,6 @@ const pageInfo: Record<string, PageInfo> = {
 
 // Verifiable institutional associations from airlab.africa.
 type HostInstitution = {
-  num: string;
   src: string;
   alt: string;
   name: string;
@@ -101,7 +100,6 @@ type HostInstitution = {
 
 const hostInstitutions: HostInstitution[] = [
   {
-    num: "01.",
     src: "/images/partners/cyberpro.webp",
     alt: "Cyberpro Global",
     name: "Cyberpro Global",
@@ -110,7 +108,6 @@ const hostInstitutions: HostInstitution[] = [
     href: "https://cyberprofoundation.org",
   },
   {
-    num: "02.",
     src: "/images/partners/ksg.png",
     alt: "Kenya School of Government",
     name: "Kenya School of Government",
@@ -119,7 +116,6 @@ const hostInstitutions: HostInstitution[] = [
     href: "https://ksg.ac.ke/",
   },
   {
-    num: "03.",
     src: "/images/partners/micde.png",
     alt: "Ministry of Information, Communications and the Digital Economy",
     name: "Ministry of Information, Communications & the Digital Economy",
@@ -128,7 +124,6 @@ const hostInstitutions: HostInstitution[] = [
     href: "https://ict.go.ke/kenya-rallies-partners-strengthen-cybersecurity-ahead-cyber-week-africa-2026",
   },
   {
-    num: "04.",
     src: "/images/partners/uon.png",
     alt: "University of Nairobi",
     name: "University of Nairobi",
@@ -137,7 +132,6 @@ const hostInstitutions: HostInstitution[] = [
     href: "https://vc.uonbi.ac.ke/news-and-media/collaboration/uon-partners-cyberpro-global-establish-cyber-security-research-center",
   },
   {
-    num: "05.",
     src: "/images/partners/uok.webp",
     alt: "University of Kigali",
     name: "University of Kigali",
@@ -386,18 +380,26 @@ function SortDropdown({
 
 function Logo({ light = false }: { light?: boolean }) {
   return (
-    <button
-      className={`brand ${light ? "brand-light" : ""}`}
-      onClick={() => go("/")}
-      aria-label="AIRLAB home"
-    >
-      <img className="brand-logo" src="/images/airlab-logo.png" alt="AIRLAB" />
+    <button className="brand" onClick={() => go("/")} aria-label="AIRLAB home">
+      <img
+        className="brand-logo"
+        src={light ? "/images/airwhite.webp" : "/images/airlab-logo.png"}
+        alt="AIRLAB"
+      />
     </button>
   );
 }
 
-function Header() {
+function Header({ transparent = false }: { transparent?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const hero = transparent && !scrolled;
   const nav: [string, string][] = [
     ["Research", "/ai-research"],
     ["Opportunities", "/opportunities"],
@@ -410,9 +412,9 @@ function Header() {
     go(href);
   };
   return (
-    <header className="site-header">
+    <header className={`site-header ${hero ? "is-hero" : ""}`}>
       <div className="header-inner">
-        <Logo />
+        <Logo light={hero} />
         <nav className={`main-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
           {nav.map(([label, href]) => (
             <button className="nav-link" key={href} onClick={() => navigate(href)}>
@@ -438,14 +440,13 @@ function Header() {
 
 function HeroTitle() {
   const words = "Advancing AI Research & Security for a Resilient Digital Africa.".split(" ");
-  const accent = new Set(["Resilient", "Digital", "Africa."]);
   return (
     <h1>
       {words.map((w, i) => (
         <Fragment key={i}>
           <span className="hw">
             <span
-              className={`hw-inner${accent.has(w) ? " is-accent" : ""}`}
+              className="hw-inner"
               style={{ animationDelay: `${(0.3 + i * 0.07).toFixed(2)}s` }}
             >
               {w}
@@ -507,10 +508,6 @@ function Home() {
         </div>
         <div className="hero-grid">
           <div className="hero-content">
-            <p className="hero-eyebrow fade-item" style={{ animationDelay: "0.15s" }}>
-              <i className="hero-eyebrow-dot" aria-hidden="true" />
-              <span>Africa’s Premier AI Security Research Laboratory</span>
-            </p>
             <HeroTitle />
             <p className="hero-copy fade-item" style={{ animationDelay: "0.75s" }}>
               Artificial Intelligence represents a transformative opportunity for Kenya and the
@@ -557,9 +554,6 @@ function Home() {
             <div className="host-strip">
               {hostInstitutions.map((org) => (
                 <div className="host-card" key={org.name}>
-                  <span className="host-num" aria-hidden="true">
-                    {org.num}
-                  </span>
                   <img src={org.src} alt={org.alt} loading="lazy" />
                   <div>
                     <strong>{org.name}</strong>
@@ -1577,7 +1571,7 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header />
+      <Header transparent={path === "/"} />
       <div id="main">{path === "/" ? <Home /> : <StandardPage path={path} />}</div>
       <Footer />
     </>
