@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /
+
+# Serve the app for any path that is not a real file or directory
+# (the site uses client-side navigation like /about, /news, /contact)
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]

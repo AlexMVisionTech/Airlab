@@ -1,0 +1,12 @@
+---
+# cPanel Git deployment: copies the pre-built site (dist/) into the
+# arlabafrica.com document root. Build locally with `npx vite build`
+# and commit dist/ before pushing.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home3/arlabafrica/public_html
+    - /bin/mkdir -p $DEPLOYPATH/assets $DEPLOYPATH/fonts $DEPLOYPATH/images
+    - /bin/cp -a dist/index.html dist/favicon.png dist/.htaccess $DEPLOYPATH/
+    - /bin/cp -a dist/assets $DEPLOYPATH/
+    - /bin/cp -a dist/fonts $DEPLOYPATH/
+    - /bin/cp -a dist/images $DEPLOYPATH/
