@@ -1,6 +1,11 @@
 RewriteEngine On
 RewriteBase /
 
+# Always use HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://airlabafrica.com/$1 [R=301,L]
+
 # Serve the app for any path that is not a real file or directory
 # (the site uses client-side navigation like /about, /news, /contact)
 RewriteRule ^index\.html$ - [L]
