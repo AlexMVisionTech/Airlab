@@ -1171,7 +1171,7 @@ function PageHero({ info }: { info: PageInfo }) {
   );
 }
 
-// Executive education — fee, dates and faculty to be confirmed by AIRLAB.
+// Executive education: fee, dates and faculty to be confirmed by AIRLAB.
 function ProgrammesPage() {
   const facts: [string, string][] = [
     [
