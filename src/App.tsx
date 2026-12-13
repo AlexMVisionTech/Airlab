@@ -408,6 +408,7 @@ function Header({ transparent = false }: { transparent?: boolean }) {
   const hero = transparent && !scrolled;
   const nav: [string, string][] = [
     ["Research", "/ai-research"],
+    ["Programmes", "/programmes"],
     ["Opportunities", "/opportunities"],
     ["News", "/news"],
     ["Events", "/events"],
