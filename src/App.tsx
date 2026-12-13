@@ -598,8 +598,8 @@ function Home() {
         <div className="container split-grid">
           <div className="split-image">
             <img
-              src="/images/computing-research.webp"
-              alt="AIRLAB executive education in AI leadership"
+              src="/images/agentic-ai-plan-reason-act.webp"
+              alt="Agentic AI: plan, reason, act — AIRLAB executive education"
               loading="lazy"
             />
           </div>
@@ -1152,12 +1152,12 @@ function StandardPage({ path }: { path: string }) {
   );
 }
 
-function PageHero({ info }: { info: PageInfo }) {
+function PageHero({ info, image }: { info: PageInfo; image?: string }) {
   return (
     <section className="pg-hero">
       <img
         className="pg-hero-bg"
-        src="/images/computing-research.webp"
+        src={image || "/images/computing-research.webp"}
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -1275,7 +1275,7 @@ function ProgrammesPage({ info }: { info: PageInfo }) {
   ];
   return (
     <main>
-      <PageHero info={info} />
+      <PageHero info={info} image="/images/agentic-ai-plan-reason-act.webp" />
       <section className="section">
         <div className="container">
           <div className="phd-head">
