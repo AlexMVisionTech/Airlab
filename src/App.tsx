@@ -1076,7 +1076,7 @@ const pathways: Record<string, [string, string][]> = {
 function StandardPage({ path }: { path: string }) {
   const info = pageInfo[path] || pageInfo["/about"];
   if (path === "/reports") return <ReportsPage info={info} />;
-  if (path === "/programmes") return <ProgrammesPage info={info} />;
+  if (path === "/programmes") return <ProgrammesPage />;
   if (path === "/news") return <NewsPage info={info} />;
   if (path === "/contact") return <ContactPage info={info} />;
   if (path === "/opportunities") return <OpportunitiesPage info={info} />;
@@ -1153,12 +1153,12 @@ function StandardPage({ path }: { path: string }) {
   );
 }
 
-function PageHero({ info, image }: { info: PageInfo; image?: string }) {
+function PageHero({ info }: { info: PageInfo }) {
   return (
     <section className="pg-hero">
       <img
         className="pg-hero-bg"
-        src={image || "/images/computing-research.webp"}
+        src="/images/computing-research.webp"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -1171,9 +1171,8 @@ function PageHero({ info, image }: { info: PageInfo; image?: string }) {
   );
 }
 
-// Executive education — programme details modelled on the Agentic AI for
-// Leaders brochure (Batch 2); fee, dates and faculty to be confirmed by AIRLAB.
-function ProgrammesPage({ info }: { info: PageInfo }) {
+// Executive education — fee, dates and faculty to be confirmed by AIRLAB.
+function ProgrammesPage() {
   const facts: [string, string][] = [
     [
       "17 weeks",
@@ -1276,60 +1275,86 @@ function ProgrammesPage({ info }: { info: PageInfo }) {
   ];
   return (
     <main>
-      <PageHero info={info} image="/images/agentic-ai-plan-reason-act.webp" />
-      <section className="section">
-        <div className="container">
-          <div className="phd-head">
-            <h3>Executive Certificate in Agentic AI for Leaders</h3>
-            <p>
+      <section className="prog-hero">
+        <div className="container prog-hero-grid">
+          <div className="prog-hero-copy">
+            <p className="eyebrow">Executive education</p>
+            <h1>Executive Certificate in Agentic AI for Leaders</h1>
+            <p className="lead">
               Agentic AI is reshaping how organisations operate, make decisions and create value —
               yet most are still discovering where intelligent agents fit and how to scale them
               responsibly. This 17-week AIRLAB executive programme equips senior leaders with the
               strategic frameworks, governance capabilities and applied practice to lead that
               transformation with confidence.
             </p>
+            <div className="prog-meta">
+              <span>17 weeks</span>
+              <span>Online + live masterclasses</span>
+              <span>4–5 hours per week</span>
+              <span>No-code experience</span>
+            </div>
+            <div className="prog-hero-actions">
+              <button className="lasr-btn lasr-btn--invert" onClick={() => go("/contact")}>
+                Apply now
+              </button>
+              <a className="prog-btn-ghost" href="#prog-pillars">
+                View the pillars
+              </a>
+            </div>
           </div>
-          <div className="opp-grid">
-            {facts.map(([title, text]) => (
-              <article className="pillar-card" key={title}>
-                <h4>{title}</h4>
-                <p>{text}</p>
-              </article>
-            ))}
+          <div className="prog-hero-art">
+            <img
+              src="/images/agentic-ai-plan-reason-act.webp"
+              alt="Agentic AI: plan, reason, act — AIRLAB executive education"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>
-      <section className="section">
+      <div className="container prog-facts">
+        <div className="prog-facts-card">
+          {facts.map(([title, text]) => (
+            <div className="prog-fact" key={title}>
+              <h4>{title}</h4>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <section className="section prog-after-facts" id="prog-pillars">
         <div className="container">
-          <div className="phd-head">
-            <h3>Programme pillars</h3>
+          <div className="prog-head">
+            <p className="eyebrow">Curriculum</p>
+            <h2>Programme pillars</h2>
             <p>Four pillars build the capabilities modern leaders need to direct agentic AI.</p>
           </div>
-          <div className="opp-grid">
+          <div className="prog-pillars-grid">
             {coursePillars.map(([title, text], i) => (
-              <article className="pillar-card" key={title}>
-                <h4>
-                  0{i + 1} · {title}
-                </h4>
+              <article className="prog-pillar" key={title}>
+                <span className="prog-num" aria-hidden="true">
+                  0{i + 1}
+                </span>
+                <h3>{title}</h3>
                 <p>{text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="section prog-tint">
         <div className="container">
-          <div className="phd-head">
-            <h3>Who this programme is for</h3>
+          <div className="prog-head">
+            <p className="eyebrow">Audience</p>
+            <h2>Who this programme is for</h2>
             <p>
               Senior professionals who lead teams, functions and transformation initiatives — a
               graduate degree and substantial leadership experience. No coding required.
             </p>
           </div>
-          <div className="offer-grid">
+          <div className="prog-aud-grid">
             {audience.map((item) => (
-              <div className="offer-item" key={item}>
-                <svg className="offer-check" viewBox="0 0 20 20" aria-hidden="true">
+              <div className="prog-aud-item" key={item}>
+                <svg className="prog-check" viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M5 10.5 8.5 14 15 6.5" />
                 </svg>
                 <span>{item}</span>
@@ -1340,14 +1365,15 @@ function ProgrammesPage({ info }: { info: PageInfo }) {
       </section>
       <section className="section">
         <div className="container">
-          <div className="phd-head">
-            <h3>How you learn</h3>
+          <div className="prog-head">
+            <p className="eyebrow">Learning journey</p>
+            <h2>How you learn</h2>
             <p>A cohort-based journey that blends flexibility with live expert engagement.</p>
           </div>
-          <div className="tiles-grid">
+          <div className="prog-steps">
             {journey.map(([title, text], i) => (
-              <article className="tile" key={title}>
-                <span>0{i + 1}</span>
+              <article className="prog-step" key={title}>
+                <span className="prog-badge">{i + 1}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>
@@ -1355,16 +1381,17 @@ function ProgrammesPage({ info }: { info: PageInfo }) {
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="section prog-outcomes">
         <div className="container">
-          <div className="phd-head">
-            <h3>What you will achieve</h3>
+          <div className="prog-head">
+            <p className="eyebrow">Outcomes</p>
+            <h2>What you will achieve</h2>
             <p>Capabilities you can apply immediately in your organisation.</p>
           </div>
-          <div className="offer-grid">
+          <div className="prog-outcomes-grid">
             {outcomes.map((item) => (
-              <div className="offer-item" key={item}>
-                <svg className="offer-check" viewBox="0 0 20 20" aria-hidden="true">
+              <div className="prog-outcome" key={item}>
+                <svg className="prog-check prog-check--dark" viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M5 10.5 8.5 14 15 6.5" />
                 </svg>
                 <span>{item}</span>
@@ -1375,22 +1402,24 @@ function ProgrammesPage({ info }: { info: PageInfo }) {
       </section>
       <section className="section">
         <div className="container">
-          <div className="phd-head">
-            <h3>How to apply</h3>
+          <div className="prog-head">
+            <p className="eyebrow">Admissions</p>
+            <h2>How to apply</h2>
             <p>Three steps from enquiry to your place in the cohort.</p>
           </div>
-          <div className="tiles-grid">
+          <div className="prog-steps prog-steps--apply">
             {steps.map(([title, text], i) => (
-              <article className="tile" key={title}>
-                <span>Step 0{i + 1}</span>
+              <article className="prog-step" key={title}>
+                <span className="prog-badge prog-badge--step">Step 0{i + 1}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>
             ))}
           </div>
-          <div className="lo-bottom">
-            <p>Ready to lead in the age of agentic AI?</p>
-            <button className="lasr-btn" onClick={() => go("/contact")}>
+          <div className="prog-cta">
+            <h2>Ready to lead in the age of agentic AI?</h2>
+            <p>Enquire today and receive the full programme brief from the AIRLAB team.</p>
+            <button className="lasr-btn lasr-btn--invert" onClick={() => go("/contact")}>
               Apply now
             </button>
           </div>
@@ -1400,6 +1429,7 @@ function ProgrammesPage({ info }: { info: PageInfo }) {
     </main>
   );
 }
+
 
 function ReportsPage({ info }: { info: PageInfo }) {
   const docs = [
