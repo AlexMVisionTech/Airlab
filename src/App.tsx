@@ -80,6 +80,12 @@ const pageInfo: Record<string, PageInfo> = {
     intro:
       "Through Cyberweek Africa and sector gatherings, AIRLAB connects researchers, policymakers and industry around secure and responsible AI.",
   },
+  "/programmes": {
+    eyebrow: "Executive education",
+    title: "Lead the age of autonomous intelligence.",
+    intro:
+      "The Executive Certificate in Agentic AI for Leaders — AIRLAB's executive programme for senior leaders directing AI adoption, governance and enterprise transformation.",
+  },
   "/contact": {
     eyebrow: "Contact AIRLAB",
     title: "Let’s advance trusted AI together.",
@@ -587,6 +593,29 @@ function Home() {
           </div>
         </section>
       </div>
+      <section className="split-feature section">
+        <div className="container split-grid">
+          <div className="split-image">
+            <img
+              src="/images/computing-research.webp"
+              alt="AIRLAB executive education in AI leadership"
+              loading="lazy"
+            />
+          </div>
+          <div className="split-copy">
+            <p className="eyebrow">Executive education</p>
+            <h2>Agentic AI for Leaders. A 17-week executive programme.</h2>
+            <p>
+              The Executive Certificate in Agentic AI for Leaders equips senior professionals to
+              direct AI adoption, governance and enterprise transformation — no coding required.
+              Live masterclasses, applied projects and a hands-on capstone included.
+            </p>
+            <button className="lasr-btn" onClick={() => go("/programmes")}>
+              Explore the programme
+            </button>
+          </div>
+        </div>
+      </section>
       <section className="areas section">
         <div className="container">
           <h3>Research areas</h3>
@@ -1045,6 +1074,7 @@ const pathways: Record<string, [string, string][]> = {
 function StandardPage({ path }: { path: string }) {
   const info = pageInfo[path] || pageInfo["/about"];
   if (path === "/reports") return <ReportsPage info={info} />;
+  if (path === "/programmes") return <ProgrammesPage info={info} />;
   if (path === "/news") return <NewsPage info={info} />;
   if (path === "/contact") return <ContactPage info={info} />;
   if (path === "/opportunities") return <OpportunitiesPage info={info} />;
@@ -1136,6 +1166,236 @@ function PageHero({ info }: { info: PageInfo }) {
         <p>{info.intro}</p>
       </div>
     </section>
+  );
+}
+
+// Executive education — programme details modelled on the Agentic AI for
+// Leaders brochure (Batch 2); fee, dates and faculty to be confirmed by AIRLAB.
+function ProgrammesPage({ info }: { info: PageInfo }) {
+  const facts: [string, string][] = [
+    [
+      "17 weeks",
+      "A structured learning journey from agentic AI foundations to an applied capstone project.",
+    ],
+    [
+      "Online + live masterclasses",
+      "Self-paced learning combined with live sessions led by industry experts.",
+    ],
+    [
+      "4–5 hours per week",
+      "Designed around the schedules of senior professionals.",
+    ],
+    [
+      "No-code experience",
+      "Built for technical and non-technical leaders alike — no coding required.",
+    ],
+    [
+      "4 applied projects",
+      "Real-world agentic AI scenarios that anchor learning in practice.",
+    ],
+    [
+      "Certificate of completion",
+      "Awarded by AIRLAB to participants who meet the programme assessment standard.",
+    ],
+  ];
+  const coursePillars: [string, string][] = [
+    [
+      "Foundations of AI and Agentic AI",
+      "Build a working understanding of agentic systems, the technologies behind them, and how to assess where they create value — from opportunity assessment and platform selection to business-case development.",
+    ],
+    [
+      "Leading AI integration across the enterprise",
+      "Apply agentic AI across operations, product, marketing, finance and HR to improve productivity, decision-making and customer experience.",
+    ],
+    [
+      "Leading AI transformation and scale",
+      "Move from pilots to enterprise-wide adoption with maturity models, operating frameworks, performance measurement and change leadership.",
+    ],
+    [
+      "Leadership, risk and governance",
+      "Govern AI responsibly — cybersecurity and risk management, compliance, ethics, bias and fairness, and effective human-AI collaboration.",
+    ],
+  ];
+  const audience = [
+    "Technology, product and AI leaders translating AI capability into scalable business solutions",
+    "Senior managers, functional heads and directors driving AI-enabled transformation",
+    "Strategy, innovation and transformation professionals leading enterprise change",
+    "Operations, finance, HR, procurement and marketing leaders strengthening decisions and productivity",
+    "Consultants, founders and entrepreneurs building future-ready organisations",
+    "Public-sector leaders advancing responsible AI adoption across institutions",
+  ];
+  const journey: [string, string][] = [
+    [
+      "Orientation",
+      "Meet your cohort and get comfortable with the learning platform and tools.",
+    ],
+    [
+      "Self-paced modules",
+      "High-quality recorded lectures you can revisit at any time.",
+    ],
+    [
+      "Live masterclasses",
+      "Industry experts on leadership in the age of autonomous agents.",
+    ],
+    [
+      "Doubt-clearing sessions",
+      "Weekly live sessions to clarify concepts and deepen understanding.",
+    ],
+    [
+      "Applied projects",
+      "Hands-on agentic AI scenarios that connect concepts to your organisation.",
+    ],
+    [
+      "Capstone project",
+      "Design an agentic transformation blueprint for a real business challenge.",
+    ],
+  ];
+  const outcomes = [
+    "Identify high-impact agentic AI opportunities across the enterprise",
+    "Design AI-driven workflows with exposure to leading agentic tools and platforms",
+    "Build an enterprise adoption roadmap grounded in maturity models",
+    "Lead AI-driven organisational transformation with confidence",
+    "Govern and scale agentic AI responsibly — risk, compliance and trust",
+    "Turn agentic AI initiatives into measurable business value",
+  ];
+  const steps: [string, string][] = [
+    [
+      "Enquire",
+      "Send your details through the contact page and receive the full programme brief.",
+    ],
+    [
+      "Consultation",
+      "A short conversation with the AIRLAB programme team to confirm fit and expectations.",
+    ],
+    [
+      "Register",
+      "Confirm your place in the upcoming cohort and begin your orientation week.",
+    ],
+  ];
+  return (
+    <main>
+      <PageHero info={info} />
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>Executive Certificate in Agentic AI for Leaders</h3>
+            <p>
+              Agentic AI is reshaping how organisations operate, make decisions and create value —
+              yet most are still discovering where intelligent agents fit and how to scale them
+              responsibly. This 17-week AIRLAB executive programme equips senior leaders with the
+              strategic frameworks, governance capabilities and applied practice to lead that
+              transformation with confidence.
+            </p>
+          </div>
+          <div className="opp-grid">
+            {facts.map(([title, text]) => (
+              <article className="pillar-card" key={title}>
+                <h4>{title}</h4>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>Programme pillars</h3>
+            <p>Four pillars build the capabilities modern leaders need to direct agentic AI.</p>
+          </div>
+          <div className="opp-grid">
+            {coursePillars.map(([title, text], i) => (
+              <article className="pillar-card" key={title}>
+                <h4>
+                  0{i + 1} · {title}
+                </h4>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>Who this programme is for</h3>
+            <p>
+              Senior professionals who lead teams, functions and transformation initiatives — a
+              graduate degree and substantial leadership experience. No coding required.
+            </p>
+          </div>
+          <div className="offer-grid">
+            {audience.map((item) => (
+              <div className="offer-item" key={item}>
+                <svg className="offer-check" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M5 10.5 8.5 14 15 6.5" />
+                </svg>
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>How you learn</h3>
+            <p>A cohort-based journey that blends flexibility with live expert engagement.</p>
+          </div>
+          <div className="tiles-grid">
+            {journey.map(([title, text], i) => (
+              <article className="tile" key={title}>
+                <span>0{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>What you will achieve</h3>
+            <p>Capabilities you can apply immediately in your organisation.</p>
+          </div>
+          <div className="offer-grid">
+            {outcomes.map((item) => (
+              <div className="offer-item" key={item}>
+                <svg className="offer-check" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M5 10.5 8.5 14 15 6.5" />
+                </svg>
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>How to apply</h3>
+            <p>Three steps from enquiry to your place in the cohort.</p>
+          </div>
+          <div className="tiles-grid">
+            {steps.map(([title, text], i) => (
+              <article className="tile" key={title}>
+                <span>Step 0{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="lo-bottom">
+            <p>Ready to lead in the age of agentic AI?</p>
+            <button className="lasr-btn" onClick={() => go("/contact")}>
+              Apply now
+            </button>
+          </div>
+        </div>
+      </section>
+      <CTA />
+    </main>
   );
 }
 
@@ -1511,6 +1771,7 @@ function Footer() {
               {[
                 ["About AIRLAB", "/about"],
                 ["Research", "/ai-research"],
+                ["Programmes", "/programmes"],
                 ["Reports", "/reports"],
               ].map(([x, h]) => (
                 <button key={h} onClick={() => go(h)}>
