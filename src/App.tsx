@@ -84,7 +84,7 @@ const pageInfo: Record<string, PageInfo> = {
     eyebrow: "Executive education",
     title: "Lead the age of autonomous intelligence.",
     intro:
-      "The Executive Certificate in Agentic AI for Leaders — AIRLAB's executive programme for senior leaders directing AI adoption, governance and enterprise transformation.",
+      "The Executive Certificate in Agentic AI for Leaders, AIRLAB's executive programme for senior leaders directing AI adoption, governance and enterprise transformation.",
   },
   "/contact": {
     eyebrow: "Contact AIRLAB",
@@ -600,7 +600,7 @@ function Home() {
             <img
               className="img-fit"
               src="/images/agentic-ai-plan-reason-act.webp"
-              alt="Agentic AI: plan, reason, act — AIRLAB executive education"
+              alt="Agentic AI plan, reason, act artwork for AIRLAB executive education"
               loading="lazy"
             />
           </div>
@@ -609,8 +609,8 @@ function Home() {
             <h2>Agentic AI for Leaders. A 17-week executive programme.</h2>
             <p>
               The Executive Certificate in Agentic AI for Leaders equips senior professionals to
-              direct AI adoption, governance and enterprise transformation — no coding required.
-              Live masterclasses, applied projects and a hands-on capstone included.
+              direct AI adoption, governance and enterprise transformation with no coding
+              required. Live masterclasses, applied projects and a hands-on capstone included.
             </p>
             <button className="lasr-btn" onClick={() => go("/programmes")}>
               Explore the programme
@@ -1188,7 +1188,7 @@ function ProgrammesPage() {
     ],
     [
       "No-code experience",
-      "Built for technical and non-technical leaders alike — no coding required.",
+      "Built for technical and non-technical leaders alike. No coding required.",
     ],
     [
       "4 applied projects",
@@ -1202,7 +1202,7 @@ function ProgrammesPage() {
   const coursePillars: [string, string][] = [
     [
       "Foundations of AI and Agentic AI",
-      "Build a working understanding of agentic systems, the technologies behind them, and how to assess where they create value — from opportunity assessment and platform selection to business-case development.",
+      "Build a working understanding of agentic systems, the technologies behind them, and how to assess where they create value, from opportunity assessment and platform selection to business-case development.",
     ],
     [
       "Leading AI integration across the enterprise",
@@ -1214,7 +1214,7 @@ function ProgrammesPage() {
     ],
     [
       "Leadership, risk and governance",
-      "Govern AI responsibly — cybersecurity and risk management, compliance, ethics, bias and fairness, and effective human-AI collaboration.",
+      "Govern AI responsibly: cybersecurity and risk management, compliance, ethics, bias and fairness, and effective human-AI collaboration.",
     ],
   ];
   const audience = [
@@ -1256,7 +1256,7 @@ function ProgrammesPage() {
     "Design AI-driven workflows with exposure to leading agentic tools and platforms",
     "Build an enterprise adoption roadmap grounded in maturity models",
     "Lead AI-driven organisational transformation with confidence",
-    "Govern and scale agentic AI responsibly — risk, compliance and trust",
+    "Govern and scale agentic AI responsibly, covering risk, compliance and trust",
     "Turn agentic AI initiatives into measurable business value",
   ];
   const steps: [string, string][] = [
@@ -1281,7 +1281,7 @@ function ProgrammesPage() {
             <p className="eyebrow">Executive education</p>
             <h1>Executive Certificate in Agentic AI for Leaders</h1>
             <p className="lead">
-              Agentic AI is reshaping how organisations operate, make decisions and create value —
+              Agentic AI is reshaping how organisations operate, make decisions and create value,
               yet most are still discovering where intelligent agents fit and how to scale them
               responsibly. This 17-week AIRLAB executive programme equips senior leaders with the
               strategic frameworks, governance capabilities and applied practice to lead that
@@ -1305,7 +1305,7 @@ function ProgrammesPage() {
           <div className="prog-hero-art">
             <img
               src="/images/agentic-ai-plan-reason-act.webp"
-              alt="Agentic AI: plan, reason, act — AIRLAB executive education"
+              alt="Agentic AI plan, reason, act artwork for AIRLAB executive education"
               loading="lazy"
             />
           </div>
@@ -1347,7 +1347,7 @@ function ProgrammesPage() {
             <p className="eyebrow">Audience</p>
             <h2>Who this programme is for</h2>
             <p>
-              Senior professionals who lead teams, functions and transformation initiatives — a
+              Senior professionals who lead teams, functions and transformation initiatives: a
               graduate degree and substantial leadership experience. No coding required.
             </p>
           </div>
