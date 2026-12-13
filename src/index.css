@@ -1452,6 +1452,11 @@
   object-fit: cover;
   border-radius: 4px;
 }
+/* Programme artwork: keep the full image visible at its natural aspect ratio */
+.split-feature .split-image img.img-fit {
+  height: auto;
+  object-fit: contain;
+}
 .split-copy .eyebrow {
   text-transform: none;
   letter-spacing: 0;

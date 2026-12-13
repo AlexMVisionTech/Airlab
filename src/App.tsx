@@ -598,6 +598,7 @@ function Home() {
         <div className="container split-grid">
           <div className="split-image">
             <img
+              className="img-fit"
               src="/images/agentic-ai-plan-reason-act.webp"
               alt="Agentic AI: plan, reason, act — AIRLAB executive education"
               loading="lazy"
