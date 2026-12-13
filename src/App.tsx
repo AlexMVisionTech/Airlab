@@ -606,7 +606,7 @@ function Home() {
           </div>
           <div className="split-copy">
             <p className="eyebrow">Executive education</p>
-            <h2>Agentic AI for Leaders. A 17-week executive programme.</h2>
+            <h2>Agentic AI for Leaders. A one-week executive programme.</h2>
             <p>
               The Executive Certificate in Agentic AI for Leaders equips senior professionals to
               direct AI adoption, governance and enterprise transformation with no coding
@@ -1175,7 +1175,7 @@ function PageHero({ info }: { info: PageInfo }) {
 function ProgrammesPage() {
   const facts: [string, string][] = [
     [
-      "17 weeks",
+      "1 week",
       "A structured learning journey from agentic AI foundations to an applied capstone project.",
     ],
     [
@@ -1283,12 +1283,12 @@ function ProgrammesPage() {
             <p className="lead">
               Agentic AI is reshaping how organisations operate, make decisions and create value,
               yet most are still discovering where intelligent agents fit and how to scale them
-              responsibly. This 17-week AIRLAB executive programme equips senior leaders with the
+              responsibly. This one-week AIRLAB executive programme equips senior leaders with the
               strategic frameworks, governance capabilities and applied practice to lead that
               transformation with confidence.
             </p>
             <div className="prog-meta">
-              <span>17 weeks</span>
+              <span>1 week</span>
               <span>Online + live masterclasses</span>
               <span>4–5 hours per week</span>
               <span>No-code experience</span>
