@@ -135,7 +135,7 @@
   line-height: 1.4;
 }
 .site-header {
-  height: 82px;
+  height: 112px;
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid #dde1e2;
   position: sticky;
@@ -174,7 +174,7 @@
 }
 .brand-logo {
   display: block;
-  height: 40px;
+  height: 83px;
   width: auto;
 }
 .main-nav {
@@ -232,8 +232,8 @@
   margin: 5px 0;
 }
 .hero {
-  margin-top: -82px;
-  padding-top: 82px;
+  margin-top: -112px;
+  padding-top: 112px;
   min-height: 100vh;
   position: relative;
   overflow: hidden;
@@ -2402,22 +2402,22 @@ button:focus-visible {
     padding: 82px 0;
   }
   .site-header {
-    height: 70px;
+    height: 84px;
   }
   .header-inner {
     width: calc(100% - 30px);
   }
   .brand-logo {
-    height: 32px;
+    height: 60px;
   }
   .menu-toggle {
     display: block;
   }
   .main-nav {
     position: fixed;
-    top: 70px;
+    top: 84px;
     inset-inline: 0;
-    height: calc(100vh - 70px);
+    height: calc(100vh - 84px);
     background: white;
     display: block;
     padding: 28px 24px;
@@ -2445,8 +2445,8 @@ button:focus-visible {
     font-size: 16px;
   }
   .hero {
-    margin-top: -70px;
-    padding-top: 70px;
+    margin-top: -84px;
+    padding-top: 84px;
     min-height: 100vh;
   }
   .hero-grid {
