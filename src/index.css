@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* dist/ is tracked in git but must not feed Tailwind's source scan,
+   otherwise each build scans the previous build's output. */
+@source not "../dist";
+
 /* Self-hosted fonts — no third-party requests (CSP: font-src 'self') */
 @font-face {
   font-family: "Inter";
