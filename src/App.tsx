@@ -1,4 +1,8 @@
 import { FormEvent, Fragment, useEffect, useRef, useState } from "react";
+// Imported (not public/) so Vite fingerprints the filenames: replacing a
+// logo changes its URL and every browser fetches it fresh.
+import airlabLogo from "./assets/airlab-logo.png";
+import airwhiteLogo from "./assets/airwhite.webp";
 
 type PageInfo = { eyebrow: string; title: string; intro: string };
 
@@ -389,7 +393,7 @@ function Logo({ light = false }: { light?: boolean }) {
     <button className="brand" onClick={() => go("/")} aria-label="AIRLAB home">
       <img
         className="brand-logo"
-        src={light ? "/images/airwhite.webp" : "/images/airlab-logo.png"}
+        src={light ? airwhiteLogo : airlabLogo}
         alt="AIRLAB"
       />
     </button>
