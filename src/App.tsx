@@ -149,6 +149,14 @@ const hostInstitutions: HostInstitution[] = [
     text: "The University of Kigali (UoK) has launched an Artificial Intelligence (AI) and Cybersecurity Training Centre to address critical digital skills gaps and equip students, professionals and organisations with practical expertise in emerging technologies.",
     href: "https://uok.ac.rw/news/university-of-kigali-launches-ai-and-cybersecurity-training-centre-to-bridge-skills-gap/",
   },
+  {
+    src: "/images/partners/nc4.png",
+    alt: "National Computer and Cybercrimes Coordination Centre",
+    name: "National Computer and Cybercrimes Coordination Centre",
+    role: "National coordination partner",
+    text: "AIRLAB works with NC4 to simulate cyber incidents, test national response capabilities and co-develop toolkits tailored for African countries — strengthening the continent's capacity to secure its digital infrastructure.",
+    href: "https://nc4.go.ke/",
+  },
 ];
 
 const pillars = [
@@ -469,6 +477,32 @@ function HeroTitle() {
   );
 }
 
+// The founding and host institutions, reused on the home and network pages.
+function InstitutionsStrip({ heading = "Our partners." }: { heading?: string }) {
+  return (
+    <section className="partners section">
+      <div className="container">
+        <h3>{heading}</h3>
+        <div className="host-strip">
+          {hostInstitutions.map((org) => (
+            <div className="host-card" key={org.name}>
+              <img src={org.src} alt={org.alt} loading="lazy" />
+              <div>
+                <strong>{org.name}</strong>
+                <span className="host-role">{org.role}</span>
+              </div>
+              <p>{org.text}</p>
+              <a className="host-link" href={org.href} target="_blank" rel="noreferrer">
+                Read more
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   const [sortField, setSortField] = useState<SortField>("date");
   const [sortAsc, setSortAsc] = useState(false);
@@ -559,26 +593,7 @@ function Home() {
         </div>
       </section>
       <div className="dotted-wrap">
-        <section className="partners section">
-          <div className="container">
-            <h3>Our partners.</h3>
-            <div className="host-strip">
-              {hostInstitutions.map((org) => (
-                <div className="host-card" key={org.name}>
-                  <img src={org.src} alt={org.alt} loading="lazy" />
-                  <div>
-                    <strong>{org.name}</strong>
-                    <span className="host-role">{org.role}</span>
-                  </div>
-                  <p>{org.text}</p>
-                  <a className="host-link" href={org.href} target="_blank" rel="noreferrer">
-                    Read more
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <InstitutionsStrip />
         <section className="pillars section">
           <div className="container">
             <h3>AIRLAB pillars</h3>
@@ -1077,6 +1092,341 @@ const pathways: Record<string, [string, string][]> = {
   ],
 };
 
+// Per-page introduction for the standard pages: keeps each module specific
+// instead of repeating one shared heading everywhere.
+const pageIntros: Record<string, { heading: string; text: string }> = {
+  "/about": {
+    heading: "Why AIRLAB matters.",
+    text: "As AI continues to shape economies and societies, AIRLAB plays a critical role in ensuring that innovation is guided by research excellence, ethical responsibility, and long-term impact. We work to ensure that artificial intelligence remains a tool for progress — enhancing human potential rather than replacing it.",
+  },
+  "/who-we-are": {
+    heading: "A shared initiative with a continental mission.",
+    text: "AIRLAB was founded by Cyberpro Global and is hosted at the Kenya School of Government. We work alongside universities, government agencies and technology partners to strengthen Africa's AI security ecosystem — combining public-purpose hosting with private-sector momentum.",
+  },
+  "/leadership": {
+    heading: "Accountable by design.",
+    text: "AIRLAB pairs research leadership with institutional oversight. A founding institution, a public-sector host and a published responsibility model keep our work accountable to the partners and publics it serves.",
+  },
+  "/ai-research": {
+    heading: "Rigour first. Impact always.",
+    text: "Our research spans foundational AI science and applied solutions. Every programme is grounded in peer-reviewed methods, interdisciplinary collaboration and a commitment to responsible deployment — so findings can move from paper to practice.",
+  },
+  "/ai-innovation": {
+    heading: "From discovery to responsible deployment.",
+    text: "Innovation at AIRLAB is applied experimentation: testing AI in real institutional contexts, building governance in from the start, and translating what works into programmes partners can adopt.",
+  },
+  "/ai-security": {
+    heading: "Security for the age of intelligent systems.",
+    text: "AI changes the security perimeter. Model integrity, training data, AI identities and autonomous decision-making all demand new safeguards. We research and test those safeguards with the institutions that rely on them.",
+  },
+  "/projects": {
+    heading: "Research in action.",
+    text: "AIRLAB projects connect technical inquiry, policy insight and deployment expertise. Each initiative is built with a named partner and aimed at a measurable outcome — from national cyber capability to university research centres.",
+  },
+  "/careers": {
+    heading: "Research with purpose. Grow with a community.",
+    text: "AIRLAB brings technical expertise together with institutional knowledge and societal context. Working here means contributing to questions with long-term significance for Africa and the world.",
+  },
+  "/network": {
+    heading: "Progress happens when disciplines meet.",
+    text: "The AIRLAB network unites government, academia, industry and international institutions. Each partner contributes capabilities the others need — and together they anchor trustworthy AI for the continent.",
+  },
+};
+
+// Identity facts for the About page (sourced from airlab.africa and partner
+// publications).
+const aboutFacts: [string, string][] = [
+  [
+    "Hosted at the Kenya School of Government",
+    "AIRLAB operates from KSG, Kenya's public-service training institution, keeping research close to the leaders who apply it.",
+  ],
+  [
+    "An initiative of Cyberpro Global",
+    "Founded by Cyberpro Global, a cybersecurity education and capacity organisation working across Africa.",
+  ],
+  [
+    "Focused on AI security",
+    "A research laboratory dedicated to protecting critical infrastructure while unlocking the economic potential of safe, secure AI.",
+  ],
+  [
+    "Convenor of Cyberweek Africa",
+    "AIRLAB connects researchers, policymakers and industry through the annual Cyberweek Africa convening.",
+  ],
+];
+
+// How AIRLAB came together — for the Who we are page.
+const foundingStory: [string, string][] = [
+  [
+    "Founded by Cyberpro Global",
+    "Cyberpro Global established AIRLAB to expand digital opportunity and strengthen online safety through education, research and community-led programmes.",
+  ],
+  [
+    "Hosted by the Kenya School of Government",
+    "KSG hosts AIRLAB and partners with it to deliver training in cybersecurity, AI and digital governance for Africa's public sector.",
+  ],
+  [
+    "Academic partnerships",
+    "The University of Nairobi and the University of Kigali collaborate with AIRLAB on cybersecurity research and AI training centres.",
+  ],
+  [
+    "Government coordination",
+    "AIRLAB works with Kenya's ICT ministry and national cyber coordination partners to align research with public priorities.",
+  ],
+];
+
+// AI security in practice — collaborations reported by NC4 and industry press.
+const securityPractice: [string, string][] = [
+  [
+    "National incident simulation",
+    "Working with national cyber coordination partners to simulate incidents and test response capability.",
+  ],
+  [
+    "Capability toolkits",
+    "Co-developing practical AI security toolkits tailored to African institutions.",
+  ],
+  [
+    "AI threat research",
+    "Studying how attackers use AI to scale attacks — and how defenders can use it to respond.",
+  ],
+];
+
+// Flagship initiatives for the Projects page. Each entry links to a published
+// source or partner page.
+const flagshipInitiatives: { title: string; text: string; href: string }[] = [
+  {
+    title: "Cyber Security Research Centre with the University of Nairobi",
+    text: "A partnership between UoN and Cyberpro Global to strengthen cybersecurity research, innovation and education across Africa.",
+    href: "https://vc.uonbi.ac.ke/news-and-media/collaboration/uon-partners-cyberpro-global-establish-cyber-security-research-center",
+  },
+  {
+    title: "AI & Cybersecurity Training Centre, University of Kigali",
+    text: "A regional training centre addressing digital skills gaps with practical expertise in AI and cybersecurity for students and professionals.",
+    href: "https://uok.ac.rw/news/university-of-kigali-launches-ai-and-cybersecurity-training-centre-to-bridge-skills-gap/",
+  },
+  {
+    title: "National cyber capability with NC4",
+    text: "Collaboration with Kenya's National Computer and Cybercrimes Coordination Centre to simulate incidents, test national response capability and co-develop toolkits for African countries.",
+    href: "https://nc4.go.ke/",
+  },
+  {
+    title: "Cyberweek Africa",
+    text: "AIRLAB's annual convening on policy, strategy and capacity building across cybersecurity and AI — uniting government, industry and academia.",
+    href: "https://www.cyberweekafrica.com/",
+  },
+];
+
+// A titled fact used in the "offer" grids on the standard pages.
+function CheckItem({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="offer-item">
+      <svg className="offer-check" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M5 10.5 8.5 14 15 6.5" />
+      </svg>
+      <span>
+        <strong>{title}.</strong> {text}
+      </span>
+    </div>
+  );
+}
+
+// Page-specific modules rendered between the pathway tiles and the closing
+// "AIRLAB model" split on each standard page.
+function extraSection(path: string) {
+  if (path === "/about") {
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>AIRLAB at a glance</h3>
+            <p>Who we are, where we work and what anchors the laboratory.</p>
+          </div>
+          <div className="offer-grid">
+            {aboutFacts.map(([title, text]) => (
+              <CheckItem key={title} title={title} text={text} />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (path === "/who-we-are") {
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>How AIRLAB came together</h3>
+            <p>A public-purpose host, a founding institution and a growing circle of partners.</p>
+          </div>
+          <div className="offer-grid">
+            {foundingStory.map(([title, text]) => (
+              <CheckItem key={title} title={title} text={text} />
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (path === "/leadership") {
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>Governance instruments</h3>
+            <p>Published models that define how accountability and collaboration work at AIRLAB.</p>
+          </div>
+          <div className="news-grid">
+            {frameworkDocs.map((doc) => (
+              <a className="news-card" href={doc.href} target="_blank" rel="noreferrer" key={doc.title}>
+                <div className="news-toppers">
+                  <span className="news-tag">{doc.tag}</span>
+                  <span className="news-date">PDF</span>
+                </div>
+                <div className="news-body">
+                  <h4>{doc.title}</h4>
+                  <p>{doc.text}</p>
+                </div>
+                <span className="news-learn">
+                  <span className="lm-copy">
+                    Learn More
+                    <i className="lm-underline" />
+                  </span>
+                  <Chevron />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (path === "/ai-research") {
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>Our research areas</h3>
+            <p>Six areas frame the laboratory's scientific agenda.</p>
+          </div>
+          <div className="tiles-grid">
+            {researchAreas.map((area, i) => (
+              <article className="tile" key={area.title}>
+                <span>0{i + 1}</span>
+                <h3>{area.title}</h3>
+                <p>{area.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (path === "/ai-innovation") {
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>Where innovation lands</h3>
+            <p>Research becomes capability through three channels.</p>
+          </div>
+          <div className="offer-grid">
+            <CheckItem
+              title="Applied projects"
+              text="Structured pathways from problem definition through experimentation to deployment."
+            />
+            <CheckItem
+              title="Executive education"
+              text="Programmes that equip senior leaders to direct AI adoption and governance."
+            />
+            <CheckItem
+              title="Policy and capacity building"
+              text="Frameworks and training that help institutions adopt AI responsibly."
+            />
+          </div>
+          <div className="lo-bottom">
+            <p>Flagship programme: the Executive Certificate in Agentic AI for Leaders.</p>
+            <button className="lasr-btn" onClick={() => go("/programmes")}>
+              Explore the programme
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (path === "/ai-security") {
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>Security in practice</h3>
+            <p>How the laboratory's security research meets real institutions.</p>
+          </div>
+          <div className="offer-grid">
+            {securityPractice.map(([title, text]) => (
+              <CheckItem key={title} title={title} text={text} />
+            ))}
+          </div>
+          <div className="lo-bottom">
+            <p>This work runs through AIRLAB's flagship projects and convenings.</p>
+            <button className="lasr-btn" onClick={() => go("/projects")}>
+              Explore our projects
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (path === "/projects") {
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>Flagship initiatives</h3>
+            <p>Current and recent initiatives, each delivered with a named partner.</p>
+          </div>
+          <div className="tiles-grid">
+            {flagshipInitiatives.map((item, i) => (
+              <a className="tile" key={item.title} href={item.href} target="_blank" rel="noreferrer">
+                <span>0{i + 1}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (path === "/careers") {
+    return (
+      <section className="section">
+        <div className="container">
+          <div className="phd-head">
+            <h3>Current opportunities</h3>
+            <p>
+              Open roles, calls for collaboration and our selection process are published on the
+              opportunities page.
+            </p>
+          </div>
+          <div className="lo-bottom">
+            <p>Find where you fit in the AIRLAB story.</p>
+            <button className="lasr-btn" onClick={() => go("/opportunities")}>
+              View opportunities
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+  if (path === "/network") {
+    return (
+      <div className="dotted-wrap">
+        <InstitutionsStrip heading="The institutions behind AIRLAB" />
+      </div>
+    );
+  }
+  return null;
+}
+
 function StandardPage({ path }: { path: string }) {
   const info = pageInfo[path] || pageInfo["/about"];
   if (path === "/reports") return <ReportsPage info={info} />;
@@ -1086,32 +1436,14 @@ function StandardPage({ path }: { path: string }) {
   if (path === "/opportunities") return <OpportunitiesPage info={info} />;
   if (path === "/events") return <EventsPage info={info} />;
   const items = pathways[path] || pathways["/about"];
+  const intro = pageIntros[path] || pageIntros["/about"];
   return (
     <main>
       <PageHero info={info} />
       <section className="section">
         <div className="container pg-intro">
-          <h2>
-            {path === "/careers"
-              ? "Research with purpose. Grow with a community."
-              : path === "/about"
-                ? "Why AIRLAB matters."
-                : "Excellence in research. Responsibility in practice."}
-          </h2>
-          {path === "/about" ? (
-            <p>
-              As AI continues to shape economies and societies, AIRLAB plays a critical role in
-              ensuring that innovation is guided by research excellence, ethical responsibility,
-              and long-term impact. We work to ensure that artificial intelligence remains a tool
-              for progress — enhancing human potential rather than replacing it.
-            </p>
-          ) : (
-            <p>
-              AIRLAB brings technical expertise together with institutional knowledge and societal
-              context. This is how we produce research that is rigorous, relevant and ready to
-              create impact.
-            </p>
-          )}
+          <h2>{intro.heading}</h2>
+          <p>{intro.text}</p>
         </div>
         <div className="container tiles-grid">
           {items.map(([title, text], i) => (
@@ -1123,6 +1455,7 @@ function StandardPage({ path }: { path: string }) {
           ))}
         </div>
       </section>
+      {extraSection(path)}
       <section className="split-feature section">
         <div className="container split-grid">
           <div className="split-image">
@@ -1675,6 +2008,35 @@ function EventsPage({ info }: { info: PageInfo }) {
                   <div className="event-date-block">
                     <span>Location</span>
                     <p>Nairobi, Kenya</p>
+                  </div>
+                </div>
+                <i className="grey-bg" aria-hidden="true" />
+              </article>
+              <article className="event-item">
+                <div className="event-item-content">
+                  <div className="event-item-header">
+                    <span className="event-tag is-past">Past</span>
+                    <h4>Cyberweek Africa 2026</h4>
+                    <p>
+                      The 2026 convening brought together cybersecurity leaders, policymakers,
+                      industry, academia and practitioners at the Kenya School of Government.
+                      Delegates engaged with insights spanning cybersecurity automation, AI
+                      governance, data trust, post-quantum cryptography, agentic AI, robotics and
+                      the skills organisations need to build next.
+                    </p>
+                  </div>
+                  <LearnMore onClick={() => go("https://www.cyberweekafrica.com/")}>
+                    Visit Cyberweek Africa
+                  </LearnMore>
+                </div>
+                <div className="event-dates">
+                  <div className="event-date-block">
+                    <span>Dates</span>
+                    <p>27–30 October 2026</p>
+                  </div>
+                  <div className="event-date-block">
+                    <span>Location</span>
+                    <p>Kenya School of Government, Nairobi</p>
                   </div>
                 </div>
                 <i className="grey-bg" aria-hidden="true" />
