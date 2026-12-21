@@ -1727,8 +1727,11 @@ function ContactPage({ info }: { info: PageInfo }) {
               </div>
               <div className="contact-block">
                 <span>Telephone</span>
-                <a className="contact-link" href="tel:+254748748748">
-                  +254 (0) 748 748 748
+                <a className="contact-link" href="tel:+254758500500">
+                  +254 (0) 758 500 500
+                </a>
+                <a className="contact-link" href="tel:+254759500500">
+                  +254 (0) 759 500 500
                 </a>
               </div>
               <div className="contact-block">
