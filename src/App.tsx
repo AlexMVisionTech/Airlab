@@ -114,7 +114,7 @@ const hostInstitutions: HostInstitution[] = [
     alt: "Cyberpro Global",
     name: "Cyberpro Global",
     role: "Founding institution",
-    text: "We work to expand digital opportunities and strengthen online safety through education, cybersecurity awareness, and community-led programmes. Our focus is simple: help more people access, understand, and participate in the digital world with confidence.",
+    text: "Cyberpro Global founded AIRLAB to expand digital opportunity and strengthen online safety through education, cybersecurity awareness and community-led programmes across Africa.",
     href: "https://cyberprofoundation.org",
   },
   {
@@ -122,7 +122,7 @@ const hostInstitutions: HostInstitution[] = [
     alt: "Kenya School of Government",
     name: "Kenya School of Government",
     role: "Host institution",
-    text: "The Kenya School of Government (KSG) and Cyberpro Global officially partnered to deliver cutting-edge training in cybersecurity, AI, and digital governance. This collaboration is set to drive innovative policy research, immersive simulated learning, and impactful knowledge exchange aimed at strengthening digital resilience across Africa’s public sector.",
+    text: "KSG hosts AIRLAB and partners with Cyberpro Global to deliver training in cybersecurity, AI and digital governance for Africa’s public sector.",
     href: "https://ksg.ac.ke/",
   },
   {
@@ -130,7 +130,7 @@ const hostInstitutions: HostInstitution[] = [
     alt: "Ministry of Information, Communications and the Digital Economy",
     name: "Ministry of Information, Communications & the Digital Economy",
     role: "Founding institution",
-    text: "The Government has called for stronger collaboration among industry players, academia, development partners and policymakers to enhance cybersecurity and safeguard Africa’s growing digital economy.",
+    text: "The Ministry convenes industry, academia, development partners and policymakers to strengthen cybersecurity and safeguard Africa’s growing digital economy.",
     href: "https://ict.go.ke/kenya-rallies-partners-strengthen-cybersecurity-ahead-cyber-week-africa-2026",
   },
   {
@@ -138,7 +138,7 @@ const hostInstitutions: HostInstitution[] = [
     alt: "University of Nairobi",
     name: "University of Nairobi",
     role: "Founding institution",
-    text: "The partnership between the University of Nairobi and CyberPro Global marks a significant step towards strengthening cybersecurity research, innovation, and education in Africa. We are optimistic about the successful establishment of the Cyber Security Research Centre.",
+    text: "UoN partners with Cyberpro Global to strengthen cybersecurity research, innovation and education — including the Cyber Security Research Centre.",
     href: "https://vc.uonbi.ac.ke/news-and-media/collaboration/uon-partners-cyberpro-global-establish-cyber-security-research-center",
   },
   {
@@ -146,7 +146,7 @@ const hostInstitutions: HostInstitution[] = [
     alt: "University of Kigali",
     name: "University of Kigali",
     role: "Founding institution",
-    text: "The University of Kigali (UoK) has launched an Artificial Intelligence (AI) and Cybersecurity Training Centre to address critical digital skills gaps and equip students, professionals and organisations with practical expertise in emerging technologies.",
+    text: "UoK has launched an AI and Cybersecurity Training Centre to bridge digital skills gaps with practical expertise in emerging technologies.",
     href: "https://uok.ac.rw/news/university-of-kigali-launches-ai-and-cybersecurity-training-centre-to-bridge-skills-gap/",
   },
   {
@@ -154,7 +154,7 @@ const hostInstitutions: HostInstitution[] = [
     alt: "National Computer and Cybercrimes Coordination Centre",
     name: "National Computer and Cybercrimes Coordination Centre",
     role: "National coordination partner",
-    text: "AIRLAB works with NC4 to simulate cyber incidents, test national response capabilities and co-develop toolkits tailored for African countries — strengthening the continent's capacity to secure its digital infrastructure.",
+    text: "AIRLAB works with NC4 to simulate cyber incidents, test national response capabilities and co-develop security toolkits tailored for African countries.",
     href: "https://nc4.go.ke/",
   },
 ];
@@ -202,34 +202,83 @@ const researchAreas = [
   },
 ];
 
-const insights = [
+// News items verified against published sources (see research notes): each
+// entry links to the reporting outlet or official publication. Photos are
+// Unsplash-licensed stock, stored locally and served from /images/news/.
+type Insight = {
+  date: string;
+  category: string;
+  title: string;
+  text: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+};
+
+const insights: Insight[] = [
   {
-    date: "27 Oct 2026",
-    category: "Event",
-    title: "Cyberweek Africa Expo and Conference 2026",
-    text: "Day 1 highlights from the Cyberweek Africa Expo and Conference 2026 — tackling cybersecurity, cyber crime and AI.",
-    href: "https://www.youtube.com/watch?v=s4Xs0P8nGnk",
+    date: "14 Dec 2026",
+    category: "AI Policy",
+    title: "Kenya Prepares New AI Legislation as Draft Policy Heads for Validation",
+    text: "The Ministry of ICT is finalising the draft National AI and Emerging Technologies Policy, with a dedicated AI Bill set to be drafted from January 2027.",
+    href: "https://techtrendske.co.ke/2026/12/14/kenya-ai-policy/",
+    image: "/images/news/ai-policy-kenya.webp",
+    imageAlt: "Nairobi skyline with modern towers under a sunny sky",
   },
   {
-    date: "12 Jan 2026",
-    category: "Responsible AI",
-    title: "Building Trust in Artificial Intelligence Through Explainability and Transparency",
-    text: "Why openness, accountability and clarity are foundational to responsible AI deployment.",
-    href: "https://www.airlab.africa/building-trust-in-artificial-intelligence-through-explainability-and-transparency/",
+    date: "02 Dec 2026",
+    category: "Data Protection",
+    title: "Kenya's Data Regulator Issues Guidance on AI and Data Protection",
+    text: "The Office of the Data Protection Commissioner sets out how existing data protection obligations apply to AI systems.",
+    href: "https://techtrendske.co.ke/2026/12/02/kenyas-data-regulator-issues-ai-guidance/",
+    image: "/images/news/data-protection-odpc.webp",
+    imageAlt: "A smartphone displaying a security lock icon on a desk",
   },
   {
-    date: "12 Jan 2026",
-    category: "Applied Research",
-    title: "From Data to Decisions: Advancing AI Research Through Real-World Applications",
-    text: "Bridging the gap between laboratory research and practical, high-value applications.",
-    href: "https://www.airlab.africa/from-data-to-decisions-advancing-ai-research-through-real-world-applications/",
-  },
-  {
-    date: "12 Apr 2025",
+    date: "12 Nov 2026",
     category: "Governance",
-    title: "The Role of Responsible AI in Shaping the Future of Intelligence",
-    text: "How ethical, transparent and accountable systems enable sustainable innovation.",
-    href: "https://www.airlab.africa/the-role-of-responsible-ai-in-shaping-the-future-of-intelligence/",
+    title: "High Court Gives Government Six Months to Finalise Kenya's AI Legal Framework",
+    text: "The High Court in Kerugoya directed the executive and Parliament to complete a comprehensive AI legal and policy framework by 13 May 2027.",
+    href: "https://nairobiwire.com/2026/11/high-court-orders-ai-legal-framework-six-months.html",
+    image: "/images/news/ai-legal-framework.webp",
+    imageAlt: "Lady Justice statue holding the scales of justice",
+  },
+  {
+    date: "30 Oct 2026",
+    category: "Event",
+    title: "Cyber Week Africa 2026 Concludes with Focus on AI and Cybersecurity",
+    text: "The Nairobi convening adopted the Nairobi Declaration on Cyber Threat Intelligence in the Age of AI, reaffirming Kenya's commitment to a secure, resilient digital economy.",
+    href: "https://www.the-star.co.ke/sasa/technology/2026-10-30-cyber-week-africa-2026-concludes-with-focus-on-ai-cybersecurity",
+    image: "/images/news/cyberweek-africa-2026.webp",
+    imageAlt:
+      "Panel discussion during the closing session of Cyberweek Africa 2026 at the KICC, Nairobi",
+  },
+  {
+    date: "13 Oct 2026",
+    category: "Capacity Building",
+    title: "1,239 Public Officers Graduate in AI as KSG Launches Digital Institute",
+    text: "The Kenya School of Government launched the eLearning and Information Technology Institute (eLITI) as its first AI-trained cohort of public servants graduated.",
+    href: "https://techafricanews.com/2026/10/13/kenya-ksg-digital-institute-1239-public-officers-ai-training/",
+    image: "/images/news/ksg-ai-graduation.webp",
+    imageAlt: "A large group of graduates in gowns and caps at a ceremony",
+  },
+  {
+    date: "15 May 2026",
+    category: "Cybersecurity",
+    title: "Kenya Establishes the National Cybersecurity Agency",
+    text: "Legal Notice No. 89 of 15 May 2026 created the NCSA, the autonomous body coordinating national cybersecurity and protecting critical digital infrastructure.",
+    href: "https://kenyalaw.org/akn/ke/act/ln/2026/89/eng@2026-05-15",
+    image: "/images/news/national-cybersecurity-agency.webp",
+    imageAlt: "A red padlock resting on a computer keyboard",
+  },
+  {
+    date: "25 Feb 2026",
+    category: "Institutional",
+    title: "AIRLAB: Artificial Intelligence Research Lab Driving Africa's Digital Future",
+    text: "A Cyberweek Africa profile of AIRLAB's mission to advance responsible, Africa-tailored AI research from its base at the Kenya School of Government.",
+    href: "https://www.cyberweekafrica.com/2026/02/25/airlab-artificial-intelligence-research-lab-driving-africas-digital-future/",
+    image: "/images/news/airlab-profile.webp",
+    imageAlt: "AIRLAB research on display at the Kenya School of Government",
   },
 ];
 
@@ -503,6 +552,40 @@ function InstitutionsStrip({ heading = "Our partners." }: { heading?: string }) 
   );
 }
 
+// A news card with a full-bleed photo, used on the home and news pages.
+function NewsCard({ item, lead = false }: { item: Insight; lead?: boolean }) {
+  return (
+    <a
+      href={item.href}
+      target="_blank"
+      rel="noreferrer"
+      className={`news-card news-card--photo ${lead ? "is-lead" : ""}`}
+    >
+      <img
+        className="news-photo"
+        src={item.image}
+        alt={item.imageAlt}
+        loading="lazy"
+      />
+      <div className="news-toppers">
+        <span className="news-tag">{item.category}</span>
+        <span className="news-date">{item.date}</span>
+      </div>
+      <div className="news-body">
+        <h4>{item.title}</h4>
+        <p>{item.text}</p>
+      </div>
+      <span className="news-learn">
+        <span className="lm-copy">
+          Learn More
+          <i className="lm-underline" />
+        </span>
+        <Chevron />
+      </span>
+    </a>
+  );
+}
+
 function Home() {
   const [sortField, setSortField] = useState<SortField>("date");
   const [sortAsc, setSortAsc] = useState(false);
@@ -762,11 +845,8 @@ function Home() {
             <p>Driven by curiosity, collaboration, and impact.</p>
           </div>
           <div className="lo-grid">
-            {workOffers.map((item, i) => (
+            {workOffers.map((item) => (
               <article className="lo-card" key={item.title}>
-                <span className="lo-num" aria-hidden="true">
-                  0{i + 1}
-                </span>
                 <div className="lo-body">
                   <h4>{item.title}</h4>
                   <p>{item.text}</p>
@@ -799,30 +879,8 @@ function Home() {
             />
           </div>
           <div className="news-grid">
-            {sortedNews.map((item, i) => (
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className={`news-card ${i === 0 ? "is-lead" : ""}`}
-                key={item.title}
-              >
-                <div className="news-toppers">
-                  <span className="news-tag">{item.category}</span>
-                  <span className="news-date">{item.date}</span>
-                </div>
-                <div className="news-body">
-                  <h4>{item.title}</h4>
-                  <p>{item.text}</p>
-                </div>
-                <span className="news-learn">
-                  <span className="lm-copy">
-                    Learn More
-                    <i className="lm-underline" />
-                  </span>
-                  <Chevron />
-                </span>
-              </a>
+            {sortedNews.slice(0, 4).map((item, i) => (
+              <NewsCard key={item.title} item={item} lead={i === 0} />
             ))}
           </div>
           <div className="news-end">
@@ -1307,7 +1365,7 @@ function extraSection(path: string) {
             <h3>Our research areas</h3>
             <p>Six areas frame the laboratory's scientific agenda.</p>
           </div>
-          <div className="tiles-grid">
+          <div className="tiles-grid tiles-grid--areas">
             {researchAreas.map((area, i) => (
               <article className="tile" key={area.title}>
                 <span>0{i + 1}</span>
@@ -1710,7 +1768,7 @@ function ProgrammesPage() {
           <div className="prog-steps">
             {journey.map(([title, text], i) => (
               <article className="prog-step" key={title}>
-                <span className="prog-badge">{i + 1}</span>
+                <span className="prog-badge">{`0${i + 1}`}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>
@@ -1838,6 +1896,11 @@ function NewsPage({ info }: { info: PageInfo }) {
             target="_blank"
             rel="noreferrer"
           >
+            <img
+              className="news-photo"
+              src={featured.image}
+              alt={featured.imageAlt}
+            />
             <div className="news-toppers">
               <span className="news-tag">{featured.category}</span>
               <span className="news-date">{featured.date}</span>
@@ -1871,29 +1934,7 @@ function NewsPage({ info }: { info: PageInfo }) {
           </div>
           <div className="news-grid">
             {sortedNews.map((item) => (
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className="news-card"
-                key={item.title}
-              >
-                <div className="news-toppers">
-                  <span className="news-tag">{item.category}</span>
-                  <span className="news-date">{item.date}</span>
-                </div>
-                <div className="news-body">
-                  <h4>{item.title}</h4>
-                  <p>{item.text}</p>
-                </div>
-                <span className="news-learn">
-                  <span className="lm-copy">
-                    Learn More
-                    <i className="lm-underline" />
-                  </span>
-                  <Chevron />
-                </span>
-              </a>
+              <NewsCard key={item.title} item={item} />
             ))}
           </div>
         </div>
