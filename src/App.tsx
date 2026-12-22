@@ -2060,10 +2060,11 @@ function EventsPage({ info }: { info: PageInfo }) {
                     <h4>Cyberweek Africa 2026</h4>
                     <p>
                       The 2026 convening brought together cybersecurity leaders, policymakers,
-                      industry, academia and practitioners at the Kenya School of Government.
-                      Delegates engaged with insights spanning cybersecurity automation, AI
-                      governance, data trust, post-quantum cryptography, agentic AI, robotics and
-                      the skills organisations need to build next.
+                      industry, academia and practitioners at the Kenyatta International
+                      Convention Centre (KICC), Nairobi. Delegates engaged with insights spanning
+                      cybersecurity automation, AI governance, data trust, post-quantum
+                      cryptography, agentic AI, robotics and the skills organisations need to
+                      build next.
                     </p>
                   </div>
                   <LearnMore onClick={() => go("https://www.cyberweekafrica.com/")}>
@@ -2077,7 +2078,7 @@ function EventsPage({ info }: { info: PageInfo }) {
                   </div>
                   <div className="event-date-block">
                     <span>Location</span>
-                    <p>Kenya School of Government, Nairobi</p>
+                    <p>KICC, Nairobi</p>
                   </div>
                 </div>
                 <i className="grey-bg" aria-hidden="true" />
