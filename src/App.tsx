@@ -2051,7 +2051,6 @@ function EventsPage({ info }: { info: PageInfo }) {
                     <p>Nairobi, Kenya</p>
                   </div>
                 </div>
-                <i className="grey-bg" aria-hidden="true" />
               </article>
               <article className="event-item">
                 <div className="event-item-content">
@@ -2081,7 +2080,6 @@ function EventsPage({ info }: { info: PageInfo }) {
                     <p>KICC, Nairobi</p>
                   </div>
                 </div>
-                <i className="grey-bg" aria-hidden="true" />
               </article>
             </div>
           </div>
