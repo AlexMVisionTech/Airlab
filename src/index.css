@@ -194,6 +194,7 @@
   padding: 0;
   background: none;
   font: 600 16px/1.2 "Lato", sans-serif;
+  text-transform: uppercase;
   color: var(--lasr-text);
   cursor: pointer;
   white-space: nowrap;
@@ -216,6 +217,7 @@
   color: var(--lasr-text);
   padding: 14px 36px;
   font: 600 16px/1.2 "Lato", sans-serif;
+  text-transform: uppercase;
   cursor: pointer;
   transition: all 0.25s;
 }
