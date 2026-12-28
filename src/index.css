@@ -307,6 +307,8 @@
 /* ===== Hero: LASR two-band — H1 over image, then 3 navy cards over second image ===== */
 .hero {
   background: var(--primary-dark);
+  /* LASR hero-global: section starts below the fixed navbar */
+  padding-top: var(--header-h);
 }
 .hero-top {
   position: relative;
@@ -328,7 +330,7 @@
 }
 .hero-top-inner {
   position: relative;
-  padding-bottom: var(--sec-normal);
+  padding-bottom: 5rem;
 }
 .hero h1 {
   color: var(--white);
@@ -570,13 +572,15 @@
 }
 
 /* ===== Areas: image + accordion (LASR exact) ===== */
+/* LASR areas-main-wrap: sec-large top, sec-normal bottom, 3rem gaps */
 .areas {
   background: var(--white);
   border-bottom: 1px solid var(--smoke);
-  padding-bottom: var(--sec-large);
+  padding-top: var(--sec-large);
+  padding-bottom: var(--sec-normal);
 }
 .areas h3 {
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
 .areas-grid {
   display: grid;
@@ -585,7 +589,7 @@
   align-items: start;
 }
 .areas-image {
-  aspect-ratio: 521 / 589;
+  aspect-ratio: 521 / 380;
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -695,7 +699,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-bottom: 2rem;
+  padding-bottom: 2.5rem;
 }
 .ri-head h3 {
   color: var(--white);
@@ -723,6 +727,7 @@
   flex: none;
   width: 461px;
   max-width: calc(100vw - 48px);
+  min-height: 28.75rem;
   display: flex;
   flex-direction: column;
   gap: 4rem;
@@ -825,6 +830,19 @@
 .ri-arrow:hover {
   background: var(--gray-50);
 }
+/* LASR partnership_content_bottom: tagline + Learn More under the slider */
+.ri-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+.ri-bottom p {
+  font-size: var(--fs-large);
+  font-weight: 500;
+  color: var(--light-blue);
+}
 
 /* LASR alv2 text news card (home): min-height 22rem, 18px 2-line clamp */
 .news-card--text {
@@ -916,9 +934,11 @@
 }
 
 /* ===== Latest news: #fafafa section, bordered cards (LASR exact) ===== */
+/* LASR insights: padding-section-large + padding-bottom-normal */
 .news-section {
   background: var(--gray-50);
-  padding-block: var(--sec-large);
+  padding-top: var(--sec-large);
+  padding-bottom: var(--sec-normal);
 }
 .news-head {
   display: flex;
@@ -2099,15 +2119,15 @@
 
 /* Partners marquee (LASR section_partners) */
 .partners-marquee {
-  padding: 0 0 var(--sec-large);
+  padding: var(--sec-large) 0;
 }
 .partners-marquee h3 {
   color: var(--text-primary);
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
 .marquee {
   overflow: hidden;
-  padding-block: 1rem;
+  padding-block: 0.5rem;
 }
 .marquee-track {
   display: flex;

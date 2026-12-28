@@ -546,7 +546,7 @@ function NewsCard({
 function Home() {
   const [sortField, setSortField] = useState<SortField>("date");
   const [sortAsc, setSortAsc] = useState(false);
-  const [openArea, setOpenArea] = useState(0);
+  const [openArea, setOpenArea] = useState(-1);
   const trackRef = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
   const sortedNews = sortItems(insights, sortField, sortAsc, (item) =>
@@ -608,7 +608,20 @@ function Home() {
         </div>
       </section>
       <div className="dotted-wrap">
-        <InstitutionsStrip heading="Partners" />
+        <section className="partners-marquee">
+          <div className="container">
+            <h3>Partners</h3>
+          </div>
+          <div className="marquee" aria-hidden="true">
+            <div className="marquee-track">
+              {[...hostInstitutions, ...hostInstitutions].map((org, i) => (
+                <div className="marquee-item" key={`${org.name}-${i}`}>
+                  <img src={org.src} alt="" loading="lazy" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
         <section className="pillars section">
           <div className="container">
             <h3>AIRLAB pillars</h3>
@@ -729,6 +742,10 @@ function Home() {
                 </svg>
               </button>
             </div>
+          </div>
+          <div className="ri-bottom">
+            <p>Research and innovation work together</p>
+            <LearnMore light onClick={() => go("/ai-research")} />
           </div>
         </div>
       </section>
