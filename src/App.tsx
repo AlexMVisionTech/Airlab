@@ -837,12 +837,12 @@ function KeySection() {
     setSent(true);
   };
   return (
-    <section className="key-section section">
-      <div className="container">
+    <section className="key-section">
+      <div className="container key-container">
         <div className="key-head">
           <h3>Working on key research &amp; innovation?</h3>
         </div>
-        <div className="key-card">
+        <div className="key-wrap">
           <img
             className="key-bg"
             src="/images/research-collaboration.webp"
@@ -850,52 +850,54 @@ function KeySection() {
             aria-hidden="true"
             loading="lazy"
           />
-          <div className="key-copy">
-            <h2>Tell us about your research</h2>
-            <p>
-              Provide a short overview of the system, dataset or scenario you are exploring,
-              including the context in which it is developed or deployed. This helps identify
-              whether a potential collaboration aligns with AIRLAB’s research focus.
-            </p>
-          </div>
-          <form className="key-form" onSubmit={submit}>
-            <div className="key-field-row">
-              <label>
-                First name
-                <input required name="firstName" />
-              </label>
-              <label>
-                Last name
-                <input required name="lastName" />
-              </label>
-            </div>
-            <div className="key-field-row">
-              <label>
-                Email
-                <input required type="email" name="email" />
-              </label>
-              <label>
-                Job title
-                <input required name="jobTitle" />
-              </label>
-            </div>
-            <label>
-              Organisation
-              <input required name="organisation" />
-            </label>
-            <label>
-              Message
-              <textarea required name="message" rows={4} />
-            </label>
-            <button className="lasr-btn" type="submit">
-              {sent ? "Received" : "Submit"}
-            </button>
-            {sent && (
-              <p className="key-note" role="status">
-                Thank you. Your submission has been prepared for the AIRLAB research team.
+          <div className="key-grid">
+            <div className="key-copy">
+              <h2>Tell us about your research</h2>
+              <p>
+                Provide a short overview of the system, dataset or scenario you are exploring,
+                including the context in which it is developed or deployed. This helps identify
+                whether a potential collaboration aligns with AIRLAB’s research focus.
               </p>
-            )}
-          </form>
+            </div>
+            <form className="key-form" onSubmit={submit}>
+              <div className="key-field-row">
+                <label>
+                  First name
+                  <input required name="firstName" />
+                </label>
+                <label>
+                  Last name
+                  <input required name="lastName" />
+                </label>
+              </div>
+              <div className="key-field-row">
+                <label>
+                  Email
+                  <input required type="email" name="email" />
+                </label>
+                <label>
+                  Job title
+                  <input required name="jobTitle" />
+                </label>
+              </div>
+              <label>
+                Organisation
+                <input required name="organisation" />
+              </label>
+              <label>
+                Message
+                <textarea required name="message" rows={4} />
+              </label>
+              <button className="lasr-btn" type="submit">
+                {sent ? "Received" : "Submit"}
+              </button>
+              {sent && (
+                <p className="key-note" role="status">
+                  Thank you. Your submission has been prepared for the AIRLAB research team.
+                </p>
+              )}
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -1437,7 +1439,7 @@ function StandardPage({ path }: { path: string }) {
   if (path === "/programmes") return <ProgrammesPage />;
   if (path === "/news") return <NewsPage info={info} />;
   if (path === "/contact") return <ContactPage info={info} />;
-  if (path === "/opportunities") return <OpportunitiesPage info={info} />;
+  if (path === "/opportunities") return <OpportunitiesPage />;
   if (path === "/events") return <EventsPage info={info} />;
   const items = pathways[path] || pathways["/about"];
   const intro = pageIntros[path] || pageIntros["/about"];
@@ -1859,71 +1861,315 @@ function NewsPage({ info }: { info: PageInfo }) {
   );
 }
 
-function OpportunitiesPage({ info }: { info: PageInfo }) {
-  // "What we offer" — from the AIRLAB careers page.
-  const offers = [
-    "A collaborative, research-focused environment",
-    "Opportunities to work on cutting-edge AI challenges",
-    "Exposure to interdisciplinary and real-world projects",
-    "Strong links with academia, industry, and public institutions",
-    "A culture that values diversity, inclusion, and ethical innovation",
-  ];
-  // The AIRLAB hiring process, as published on the careers page.
-  const steps: [string, string][] = [
-    ["Tell us about yourself", "Share your skills and aspirations with the AIRLAB team."],
-    ["Select your position", "Choose a role that matches your skills and career goals."],
-    ["Panel interview", "Meet with senior team members for an in-depth assessment."],
-    ["Review & selection", "Final evaluation and selection of successful applicants."],
-  ];
+// Opportunities page (lasr.ac.uk/opportunities structure, Kenyan context).
+const opportunityHighlights = [
+  {
+    title: "AI Security Research Partnerships",
+    text: "AIRLAB works with the University of Nairobi to strengthen AI and cybersecurity research, innovation and education — including the Cyber Security Research Centre.",
+  },
+  {
+    title: "Public-Sector AI Capacity",
+    text: "AIRLAB partners with the Kenya School of Government to train public officers in AI, cybersecurity and digital governance, building capability across the public sector.",
+  },
+  {
+    title: "National Cyber Capability",
+    text: "AIRLAB works with the National Computer and Cybercrimes Coordination Centre to simulate incidents, test national response capabilities and co-develop security toolkits for African institutions.",
+  },
+];
+
+const recruitmentOpportunities = [
+  {
+    status: "Live Opportunity",
+    live: true,
+    logo: "/images/partners/ksg.png",
+    alt: "Kenya School of Government",
+    title: "AI Security Research Fellow",
+    text: "AIRLAB is looking for a researcher with strong technical fundamentals and a deep interest in how modern AI systems behave to work on AI security challenges across our research programmes, hosted at the Kenya School of Government in Nairobi.",
+    posted: "December 14, 2026",
+    deadline: "January 30, 2027",
+  },
+  {
+    status: "Past Opportunity",
+    live: false,
+    logo: "/images/partners/micde.png",
+    alt: "Ministry of Information, Communications and the Digital Economy",
+    title: "AI Policy & Governance Researcher",
+    text: "AIRLAB worked with the Ministry of Information, Communications and the Digital Economy to research AI policy and governance questions ahead of Kenya's draft National AI and Emerging Technologies Policy.",
+    posted: "October 13, 2026",
+    deadline: "October 30, 2026",
+  },
+  {
+    status: "Past Opportunity",
+    live: false,
+    logo: "/images/partners/nc4.png",
+    alt: "National Computer and Cybercrimes Coordination Centre",
+    title: "Cybersecurity Capability Researcher",
+    text: "AIRLAB sought a researcher to support national cyber capability work with Kenya's NC4 — from incident simulation and response testing to practical security toolkits tailored for African institutions.",
+    posted: "May 15, 2026",
+    deadline: "June 15, 2026",
+  },
+];
+
+const opportunityProgrammes = [
+  {
+    live: true,
+    label: "Application deadline:",
+    date: "January 30, 2027",
+    title: "Executive Certificate in Agentic AI for Leaders",
+    text: "AIRLAB's executive programme equips senior professionals to direct AI adoption, governance and enterprise transformation — with live masterclasses, applied projects and a hands-on capstone.",
+    href: "/programmes",
+  },
+  {
+    live: true,
+    label: "Registration deadline:",
+    date: "September 30, 2027",
+    title: "Cyberweek Africa 2027",
+    text: "AIRLAB's annual convening on cybersecurity and AI policy, strategy and capacity building — uniting government, industry and academia from across the continent in Nairobi.",
+    href: "/events",
+  },
+  {
+    live: false,
+    label: "Applications closed:",
+    date: "October 13, 2026",
+    title: "Public-Sector AI Training Programme",
+    text: "AIRLAB partnered with the Kenya School of Government to train more than 1,200 public officers in AI as KSG launched its eLearning and Information Technology Institute (eLITI).",
+    href: "/news",
+  },
+];
+
+function OpportunitiesPage() {
+  const [showLive, setShowLive] = useState(true);
+  const [showPast, setShowPast] = useState(true);
+  const [progFilter, setProgFilter] = useState<"all" | "live" | "past">("all");
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [slide, setSlide] = useState(0);
+  const sliderStep = () => {
+    const el = trackRef.current;
+    return el ? el.scrollWidth / opportunityHighlights.length : 0;
+  };
+  const moveSlider = (dir: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollTo({ left: el.scrollLeft + dir * sliderStep(), behavior: "smooth" });
+  };
+  const goToSlide = (i: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollTo({ left: i * sliderStep(), behavior: "smooth" });
+  };
+  const shownOpportunities = recruitmentOpportunities.filter(
+    (item) => (item.live && showLive) || (!item.live && showPast),
+  );
+  const shownProgrammes = opportunityProgrammes.filter(
+    (item) => progFilter === "all" || (progFilter === "live" ? item.live : !item.live),
+  );
   return (
     <main>
-      <PageHero info={info} />
-      <section className="section">
+      <section className="opp-hero">
         <div className="container">
-          <div className="phd-head">
-            <h3>Working at AIRLAB</h3>
-            <p>
-              At AIRLAB (Artificial Intelligence Research Laboratory), we are driven by curiosity,
-              collaboration, and impact. Our people are at the heart of our research — exploring new
-              ideas, pushing boundaries, and shaping the future of artificial intelligence in ways
-              that are responsible, ethical, and meaningful.
-            </p>
+          <h1>Advancing AI Research &amp; Security for a Resilient Digital Africa.</h1>
+          <p className="opp-hero-intro">
+            Opportunities at AIRLAB focus on collaborating to advance AI research and cybersecurity
+            for Kenya's digital economy — bringing together government, academia and industry to
+            turn research into real-world capability.
+          </p>
+        </div>
+      </section>
+      <section className="opp-slider-section">
+        <div className="container">
+          <div
+            className="opp-slider"
+            ref={trackRef}
+            onScroll={() => {
+              const el = trackRef.current;
+              if (!el) return;
+              const step = el.scrollWidth / opportunityHighlights.length;
+              setSlide(
+                Math.min(opportunityHighlights.length - 1, Math.round(el.scrollLeft / step)),
+              );
+            }}
+          >
+            <div className="opp-track">
+              {opportunityHighlights.map((item) => (
+                <article className="opp-slide" key={item.title}>
+                  <div className="opp-slide-body">
+                    <h2>{item.title}</h2>
+                    <p>{item.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-          <div className="offer-grid">
-            {offers.map((offer) => (
-              <div className="offer-item" key={offer}>
-                <svg className="offer-check" viewBox="0 0 20 20" aria-hidden="true">
-                  <path d="M5 10.5 8.5 14 15 6.5" />
+          <div className="opp-controls">
+            <div className="opp-dots">
+              {opportunityHighlights.map((_, i) => (
+                <button
+                  key={i}
+                  className={`opp-dot ${slide === i ? "is-active" : ""}`}
+                  onClick={() => goToSlide(i)}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              ))}
+            </div>
+            <div className="opp-arrows">
+              <button className="opp-arrow" onClick={() => moveSlider(-1)} aria-label="Previous">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5 5 12l7 7" />
+                  <path d="M5 12h14" />
                 </svg>
-                <span>{offer}</span>
+              </button>
+              <button className="opp-arrow" onClick={() => moveSlider(1)} aria-label="Next">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m12 5 7 7-7 7" />
+                  <path d="M19 12H5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div className="opp-slider-bottom">
+            <p>Academia, industry, and government work together</p>
+            <LearnMore light onClick={() => go("/network")} />
+          </div>
+        </div>
+      </section>
+      <section className="partners-marquee">
+        <div className="container">
+          <h3>Partners</h3>
+        </div>
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[...hostInstitutions, ...hostInstitutions].map((org, i) => (
+              <div className="marquee-item" key={`${org.name}-${i}`}>
+                <img src={org.src} alt="" loading="lazy" />
               </div>
             ))}
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="section phd-section">
         <div className="container">
           <div className="phd-head">
-            <h3>Selection process</h3>
-            <p>How we hire at AIRLAB.</p>
+            <h3>Recruitment Opportunities</h3>
+            <p>
+              AIRLAB works with partner institutions to support AI and cybersecurity research
+              programmes, and advertises open roles where additional expertise is needed to deliver
+              priority research and innovation activities.
+            </p>
           </div>
-          <div className="tiles-grid">
-            {steps.map(([title, text], i) => (
-              <article className="tile" key={title}>
-                <span>Step 0{i + 1}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
+          <div className="phd-filters" role="group" aria-label="Filter opportunities">
+            <button
+              className={`phd-filter ${showLive ? "is-checked" : ""}`}
+              onClick={() => setShowLive(!showLive)}
+              aria-pressed={showLive}
+            >
+              <span className="phd-filter-box" aria-hidden="true">
+                {showLive && (
+                  <svg viewBox="0 0 20 20">
+                    <path d="M6 10.5 8.5 13 14 7" />
+                  </svg>
+                )}
+              </span>
+              Live opportunities
+            </button>
+            <button
+              className={`phd-filter ${showPast ? "is-checked" : ""}`}
+              onClick={() => setShowPast(!showPast)}
+              aria-pressed={showPast}
+            >
+              <span className="phd-filter-box" aria-hidden="true">
+                {showPast && (
+                  <svg viewBox="0 0 20 20">
+                    <path d="M6 10.5 8.5 13 14 7" />
+                  </svg>
+                )}
+              </span>
+              Past Opportunities
+            </button>
+          </div>
+          <div className="phd-list">
+            {shownOpportunities.map((item) => (
+              <article className="phd-item" key={item.title}>
+                {!item.live && <i className="grey-bg" aria-hidden="true" />}
+                <div className="phd-logo">
+                  <div className="opport-logo-box">
+                    <img src={item.logo} alt={item.alt} loading="lazy" />
+                  </div>
+                </div>
+                <div className="phd-content">
+                  <span className={`phd-status ${item.live ? "is-live" : "is-past"}`}>
+                    {item.status}
+                  </span>
+                  <div className="phd-text">
+                    <h4>{item.title}</h4>
+                    <p>{item.text}</p>
+                  </div>
+                  <LearnMore onClick={() => go("/contact")}>Learn more</LearnMore>
+                </div>
+                <div className="phd-dates">
+                  <div className="opp-date-set">
+                    <span>Date posted</span>
+                    <div className="phd-date">
+                      <i className="phd-dot" />
+                      {item.posted}
+                    </div>
+                  </div>
+                  <div className="opp-date-set">
+                    <span>Application deadline</span>
+                    <div className="phd-date">
+                      <i className="phd-dot" />
+                      {item.deadline}
+                    </div>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
-          <div className="lo-bottom">
-            <p>Interested in working with AIRLAB?</p>
-            <button className="lasr-btn" onClick={() => go("/contact")}>
-              Enquire about opportunities
-            </button>
+        </div>
+      </section>
+      <section className="prog-list-section">
+        <div className="container">
+          <div className="prog-list-head">
+            <h3>Programmes</h3>
+            <div className="prog-filters" role="group" aria-label="Filter programmes">
+              {(
+                [
+                  ["All Programmes", "all"],
+                  ["Live Programmes", "live"],
+                  ["Past Programmes", "past"],
+                ] as const
+              ).map(([label, value]) => (
+                <button
+                  key={value}
+                  className={`prog-filter ${progFilter === value ? "is-checked" : ""}`}
+                  onClick={() => setProgFilter(value)}
+                  aria-pressed={progFilter === value}
+                >
+                  <span className="prog-filter-box" aria-hidden="true" />
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="prog-list">
+            {shownProgrammes.map((item) => (
+              <article className="prog-list-item" key={item.title} onClick={() => go(item.href)}>
+                <div className="prog-item-top">
+                  <div className="prog-item-date">
+                    <span>{item.label}</span>
+                    <span>{item.date}</span>
+                  </div>
+                  <h4>{item.title}</h4>
+                  <p>{item.text}</p>
+                </div>
+                <div className="prog-item-learn">
+                  <LearnMore onClick={() => go(item.href)}>Learn More</LearnMore>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
+      <KeySection />
       <CTA />
     </main>
   );

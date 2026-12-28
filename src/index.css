@@ -1170,28 +1170,28 @@
   margin-top: 2.5rem;
 }
 
-/* ===== Key research section: dark card + white form ===== */
+/* ===== Key research section (LASR section_key: dark section + photo + grid) ===== */
 .key-section {
-  background: var(--white);
-  padding-block: var(--sec-large);
-}
-.key-head {
-  margin-bottom: 2rem;
-}
-.key-head h3 {
-  color: var(--text-primary);
-}
-/* CTA card: deep blue, radius 4px, padding 4rem 3rem over photo bg */
-.key-card {
-  position: relative;
   background: var(--primary);
   color: var(--white);
-  border-radius: var(--radius);
+  position: relative;
+  overflow: clip;
+  padding-block: var(--sec-normal);
+}
+.key-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.key-head h3 {
+  color: var(--white);
+}
+/* LASR key-content-wrap: photo background, radius 8px, grid copy | form */
+.key-wrap {
+  position: relative;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 5rem;
-  padding: 4rem 3rem;
+  border-radius: 8px;
+  padding: 4rem 3rem 4rem 2rem;
 }
 .key-bg {
   position: absolute;
@@ -1199,13 +1199,22 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.15;
+  opacity: 0.3;
+}
+.key-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5rem;
+  place-items: start center;
 }
 .key-copy {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  max-width: 27rem;
+  padding: 2rem 2rem 0;
 }
 .key-copy h2 {
   color: var(--white);
@@ -1214,6 +1223,7 @@
   font-size: var(--fs-large);
   font-weight: 300;
   line-height: 1.4;
+  color: var(--white);
 }
 .key-form {
   position: relative;
@@ -2019,13 +2029,31 @@
   color: var(--text-primary);
 }
 
-/* ===== Opportunities slider (dark hero) ===== */
+/* ===== Opportunities page (lasr.ac.uk/opportunities) ===== */
+/* Plain hero: white bg, dark H1, 20px intro (max-width 45rem) */
 .opp-hero {
-  padding-bottom: 0;
+  background: var(--white);
+  padding: calc(var(--header-h) + var(--sec-large)) 0 3rem;
 }
-.opp-slider-wrap {
-  position: relative;
-  padding: 4rem 0 5rem;
+.opp-hero .container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 59.25rem;
+}
+.opp-hero h1 {
+  color: var(--text-primary);
+  max-width: 59.25rem;
+  text-wrap: balance;
+}
+.opp-hero-intro {
+  max-width: 45rem;
+  font-size: var(--fs-large);
+  line-height: 1.4;
+  color: var(--almost-black);
+}
+.opp-slider-section {
+  padding-bottom: var(--sec-large);
 }
 .opp-slider {
   display: flex;
@@ -2040,123 +2068,319 @@
   display: flex;
   gap: 1.5rem;
 }
+/* LASR opport-cards: primary bg, radius 4px, min-height 19.13rem, pad-top 4rem */
 .opp-slide {
-  flex: 0 0 min(560px, calc(100vw - 96px));
+  flex: 0 0 min(461px, calc(100vw - 48px));
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  background: var(--primary-hover);
+  background: var(--primary);
   color: var(--white);
   border-radius: var(--radius);
-  padding: 2rem;
-  min-height: 320px;
+  min-height: 19.13rem;
+  padding: 4rem 1.5rem 1.5rem;
 }
-.opp-slide h4 {
+.opp-slide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.opp-slide h2 {
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--ls-tight);
   color: var(--white);
 }
 .opp-slide p {
   font-size: var(--fs-medium);
+  font-weight: 300;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--white);
 }
-.opp-slide-learn {
-  margin-top: auto;
-  align-self: flex-start;
+.opp-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+.opp-dots {
+  display: flex;
+  gap: 8px;
+}
+.opp-dot {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--text-primary);
+  opacity: 0.2;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.opp-dot.is-active {
+  opacity: 1;
+}
+.opp-arrows {
+  display: flex;
+  gap: 8px;
+}
+.opp-arrow {
+  border: 1px solid var(--smoke);
+  background: var(--white);
+  border-radius: 2px;
+  padding: 8px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s;
+}
+.opp-arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--almost-black);
+  stroke-width: 1.2;
+}
+.opp-arrow:hover {
+  background: var(--gray-50);
 }
 .opp-slider-bottom {
-  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+.opp-slider-bottom p {
   font-size: var(--fs-large);
   font-weight: 500;
-  color: var(--light-blue);
+  color: var(--text-primary);
 }
 
-/* ===== PhD / recruitment list ===== */
+/* Partners marquee (LASR section_partners) */
+.partners-marquee {
+  padding: 0 0 var(--sec-large);
+}
+.partners-marquee h3 {
+  color: var(--text-primary);
+  margin-bottom: 2.5rem;
+}
+.marquee {
+  overflow: hidden;
+  padding-block: 1rem;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 20s linear infinite;
+}
+.marquee-item {
+  flex: none;
+  width: 280px;
+  height: 64px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+}
+.marquee-item img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: 0% 50%;
+  mix-blend-mode: multiply;
+}
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ===== Recruitment opportunities (LASR phd list) ===== */
+.phd-section {
+  padding-bottom: var(--sec-large);
+}
 .phd-head {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  max-width: 48rem;
+  gap: 1.25rem;
+  max-width: 46.56rem;
   margin-bottom: 2rem;
 }
 .phd-head h3 {
   color: var(--text-primary);
 }
 .phd-head p {
-  font-size: var(--fs-medium);
+  font-size: var(--fs-large);
   line-height: 1.4;
   color: var(--text-primary);
+}
+/* LASR global-filter-radio checkboxes */
+.phd-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.phd-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: none;
+  padding: 0.5rem 1.5rem 0.5rem 0.5rem;
+  font: 300 var(--fs-medium)/1.4 var(--font-sans);
+  color: rgba(17, 17, 17, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease-out;
+}
+.phd-filter:hover {
+  background: var(--gray-50);
+}
+.phd-filter.is-checked {
+  color: var(--almost-black);
+}
+.phd-filter-box {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1.5px solid var(--gray-300);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in;
+}
+.phd-filter.is-checked .phd-filter-box {
+  background: var(--alternative);
+  border-color: var(--alternative);
+}
+.phd-filter-box svg {
+  width: 1.1875rem;
+  height: 1.1875rem;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .phd-list {
   display: flex;
   flex-direction: column;
 }
+/* LASR phd-item: logo column | content | right-aligned dates */
 .phd-item {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(180px, 300px) 1fr minmax(200px, 220px);
+  grid-template-columns: minmax(200px, 18.75rem) 1fr minmax(200px, 12.5rem);
   gap: 2rem;
-  padding: 16px 0 32px;
+  padding-top: 1rem;
+  padding-bottom: 2rem;
   border-top: 2px solid var(--smoke);
   color: var(--text-primary);
 }
+.grey-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gray-50);
+}
 .phd-logo {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: flex-start;
-  padding: 24px 16px;
+  align-items: flex-start;
+  padding: 1.5rem 1rem;
 }
-.phd-logo img {
-  max-height: 48px;
-  max-width: 180px;
+.opport-logo-box {
+  background: var(--white);
+  width: 100%;
+  padding: 2rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.opport-logo-box img {
+  max-height: 68px;
+  max-width: 100%;
   object-fit: contain;
+  object-position: 0% 50%;
+  mix-blend-mode: multiply;
 }
 .phd-content {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   align-items: flex-start;
-  gap: 24px;
-  padding: 24px 8px;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+}
+/* LASR event-tag status pills (gradient, no radius) */
+.phd-status {
+  display: inline-flex;
+  align-self: flex-start;
+  font: 400 var(--fs-small)/1.2 var(--font-sans);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  padding: 0.5rem;
+}
+.phd-status.is-live {
+  background-image: linear-gradient(90deg, rgba(22, 74, 200, 0.3), rgba(205, 212, 239, 0.3));
+}
+.phd-status.is-past {
+  background-image: linear-gradient(90deg, rgba(148, 148, 148, 0.2) 16%, rgba(250, 250, 250, 0.2));
 }
 .phd-text {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
   align-items: flex-start;
 }
 .phd-text h4 {
+  font-weight: 600;
   color: var(--text-primary);
 }
 .phd-text p {
   font-size: var(--fs-medium);
+  font-weight: 300;
   line-height: 1.4;
-  color: var(--text-primary);
+  color: var(--almost-black);
 }
 .phd-dates {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-end;
-  gap: 24px;
-  padding: 16px 8px;
+  gap: 2rem;
+  padding: 1rem;
 }
 .opp-date-set {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.5rem;
   text-align: right;
 }
 .opp-date-set > span {
-  font-size: var(--fs-medium);
+  font-size: var(--fs-large);
   font-weight: 600;
   color: var(--text-primary);
 }
 .phd-date {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 0.875rem;
   font-size: var(--fs-medium);
-  color: var(--text-primary);
+  font-weight: 300;
+  color: var(--almost-black);
 }
 .phd-dot {
   width: 5px;
@@ -2164,6 +2388,121 @@
   border-radius: 999px;
   background: var(--primary-light);
   flex: none;
+}
+
+/* ===== Programmes list (LASR section_programmers) ===== */
+.prog-list-section {
+  background: var(--gray-50);
+  padding-block: var(--sec-normal);
+}
+.prog-list-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+.prog-list-head h3 {
+  color: var(--text-primary);
+}
+.prog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.prog-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: none;
+  padding: 0.5rem 1.5rem 0.5rem 0.5rem;
+  font: 300 var(--fs-medium)/1.4 var(--font-sans);
+  color: rgba(17, 17, 17, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease-out;
+}
+.prog-filter:hover {
+  background: var(--gray-100);
+}
+.prog-filter.is-checked {
+  color: var(--almost-black);
+}
+.prog-filter-box {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1.5px solid var(--gray-300);
+  border-radius: 50%;
+  background: var(--white);
+  position: relative;
+  transition: all 0.2s ease-in;
+}
+.prog-filter.is-checked .prog-filter-box {
+  border-color: var(--alternative);
+}
+.prog-filter.is-checked .prog-filter-box::after {
+  content: "";
+  position: absolute;
+  inset: 0.1875rem;
+  border-radius: 50%;
+  background: var(--alternative);
+}
+.prog-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+/* LASR programmers_item: white card, radius 4px, min-height 24.25rem */
+.prog-list-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--white);
+  border-radius: var(--radius);
+  min-height: 24.25rem;
+  padding: 1.5rem 1.5rem 1rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.prog-item-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.prog-item-date {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.prog-item-date span {
+  font-size: var(--fs-small);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.prog-item-date span:first-child {
+  color: var(--alt-2);
+}
+.prog-item-date span:last-child {
+  color: var(--text-primary);
+}
+.prog-list-item h4 {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.prog-list-item p {
+  font-size: var(--fs-medium);
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--almost-black);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.prog-item-learn {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.5rem 0.25rem;
 }
 
 /* ===== Contact page ===== */
@@ -2388,6 +2727,9 @@ button:focus-visible {
 
 /* ===== Responsive: grids ===== */
 @media (max-width: 1100px) {
+  .prog-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .split-grid {
     gap: 3rem;
   }
@@ -2539,6 +2881,23 @@ button:focus-visible {
     padding: 24px 0 0;
     margin-top: 24px;
   }
+  .prog-list {
+    grid-template-columns: 1fr;
+  }
+  .prog-list-item {
+    min-height: 0;
+  }
+  .key-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .key-copy {
+    max-width: none;
+    padding: 1.5rem 1rem 0;
+  }
+  .key-wrap {
+    padding: 2.5rem 1.5rem;
+  }
   .phd-item {
     grid-template-columns: 1fr;
     gap: 0;
@@ -2559,9 +2918,6 @@ button:focus-visible {
   }
   .opp-slide {
     flex-basis: calc(100vw - 48px);
-  }
-  .opp-slider-wrap {
-    padding: 3rem 0 4rem;
   }
   .tiles-grid {
     margin-top: 3rem;
