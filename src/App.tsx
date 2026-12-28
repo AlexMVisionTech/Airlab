@@ -569,32 +569,23 @@ function Home() {
   return (
     <main>
       <section className="hero">
-        <div className="hero-top">
-          <div className="hero-top-bg">
-            <img
-              src="/images/airlab-hero.png"
-              alt="African AI researchers collaborating in a computing laboratory"
-            />
-          </div>
-          <div className="container hero-top-inner">
-            <HeroTitle />
-          </div>
+        <div className="hero-media">
+          <img
+            src="/images/airlab-hero.png"
+            alt="African AI researchers collaborating in a computing laboratory"
+          />
         </div>
-        <div className="hero-strip">
-          <div className="hero-strip-bg">
-            <img src="/images/computing-research.webp" alt="" aria-hidden="true" loading="lazy" />
-          </div>
-          <div className="container">
-            <div className="hero-cards">
-              <div className="hero-card fade-item" style={{ animationDelay: "0.75s" }}>
-                Cutting-edge research
-              </div>
-              <div className="hero-card fade-item" style={{ animationDelay: "0.85s" }}>
-                Real-world innovation
-              </div>
-              <div className="hero-card fade-item" style={{ animationDelay: "0.95s" }}>
-                Public-private collaboration
-              </div>
+        <div className="container hero-inner">
+          <HeroTitle />
+          <div className="hero-cards">
+            <div className="hero-card fade-item" style={{ animationDelay: "0.75s" }}>
+              Cutting-edge research
+            </div>
+            <div className="hero-card fade-item" style={{ animationDelay: "0.85s" }}>
+              Real-world innovation
+            </div>
+            <div className="hero-card fade-item" style={{ animationDelay: "0.95s" }}>
+              Public-private collaboration
             </div>
           </div>
         </div>
