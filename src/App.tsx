@@ -1814,77 +1814,34 @@ const opportunityHighlights = [
   },
   {
     title: "Public-Sector AI Capacity",
-    text: "AIRLAB partners with the Kenya School of Government to train public officers in AI, cybersecurity and digital governance, building capability across the public sector.",
+    text: "The Kenya School of Government hosts AIRLAB and partners with Cyberpro Global to deliver training in cybersecurity, AI and digital governance for Africa's public sector.",
   },
   {
     title: "National Cyber Capability",
-    text: "AIRLAB works with the National Computer and Cybercrimes Coordination Centre to simulate incidents, test national response capabilities and co-develop security toolkits for African institutions.",
-  },
-];
-
-const recruitmentOpportunities = [
-  {
-    status: "Live Opportunity",
-    live: true,
-    logo: "/images/partners/ksg.png",
-    alt: "Kenya School of Government",
-    title: "AI Security Research Fellow",
-    text: "AIRLAB is looking for a researcher with strong technical fundamentals and a deep interest in how modern AI systems behave to work on AI security challenges across our research programmes, hosted at the Kenya School of Government in Nairobi.",
-    posted: "December 14, 2026",
-    deadline: "January 30, 2027",
-  },
-  {
-    status: "Past Opportunity",
-    live: false,
-    logo: "/images/partners/micde.png",
-    alt: "Ministry of Information, Communications and the Digital Economy",
-    title: "AI Policy & Governance Researcher",
-    text: "AIRLAB worked with the Ministry of Information, Communications and the Digital Economy to research AI policy and governance questions ahead of Kenya's draft National AI and Emerging Technologies Policy.",
-    posted: "October 13, 2026",
-    deadline: "October 30, 2026",
-  },
-  {
-    status: "Past Opportunity",
-    live: false,
-    logo: "/images/partners/nc4.png",
-    alt: "National Computer and Cybercrimes Coordination Centre",
-    title: "Cybersecurity Capability Researcher",
-    text: "AIRLAB sought a researcher to support national cyber capability work with Kenya's NC4 — from incident simulation and response testing to practical security toolkits tailored for African institutions.",
-    posted: "May 15, 2026",
-    deadline: "June 15, 2026",
+    text: "AIRLAB works with the National Computer and Cybercrimes Coordination Centre to enhance national cyber resilience, address emerging cyber threats and strengthen incident response capability.",
   },
 ];
 
 const opportunityProgrammes = [
   {
     live: true,
-    label: "Application deadline:",
-    date: "January 30, 2027",
+    label: "Applications:",
+    date: "Open now",
     title: "Executive Certificate in Agentic AI for Leaders",
     text: "AIRLAB's executive programme equips senior professionals to direct AI adoption, governance and enterprise transformation — with live masterclasses, applied projects and a hands-on capstone.",
     href: "/programmes",
   },
   {
     live: true,
-    label: "Registration deadline:",
-    date: "September 30, 2027",
+    label: "Registration:",
+    date: "Now open",
     title: "Cyberweek Africa 2027",
-    text: "AIRLAB's annual convening on cybersecurity and AI policy, strategy and capacity building — uniting government, industry and academia from across the continent in Nairobi.",
+    text: "Africa's annual convening on cybersecurity and AI policy, strategy and capacity building — uniting government, industry and academia from across the continent in Nairobi.",
     href: "/events",
-  },
-  {
-    live: false,
-    label: "Applications closed:",
-    date: "October 13, 2026",
-    title: "Public-Sector AI Training Programme",
-    text: "AIRLAB partnered with the Kenya School of Government to train more than 1,200 public officers in AI as KSG launched its eLearning and Information Technology Institute (eLITI).",
-    href: "/news",
   },
 ];
 
 function OpportunitiesPage() {
-  const [showLive, setShowLive] = useState(true);
-  const [showPast, setShowPast] = useState(true);
   const [progFilter, setProgFilter] = useState<"all" | "live" | "past">("all");
   const trackRef = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
@@ -1902,9 +1859,6 @@ function OpportunitiesPage() {
     if (!el) return;
     el.scrollTo({ left: i * sliderStep(), behavior: "smooth" });
   };
-  const shownOpportunities = recruitmentOpportunities.filter(
-    (item) => (item.live && showLive) || (!item.live && showPast),
-  );
   const shownProgrammes = opportunityProgrammes.filter(
     (item) => progFilter === "all" || (progFilter === "live" ? item.live : !item.live),
   );
@@ -1987,86 +1941,6 @@ function OpportunitiesPage() {
               <div className="marquee-item" key={`${org.name}-${i}`}>
                 <img src={org.src} alt="" loading="lazy" />
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section phd-section">
-        <div className="container">
-          <div className="phd-head">
-            <h3>Recruitment Opportunities</h3>
-            <p>
-              AIRLAB works with partner institutions to support AI and cybersecurity research
-              programmes, and advertises open roles where additional expertise is needed to deliver
-              priority research and innovation activities.
-            </p>
-          </div>
-          <div className="phd-filters" role="group" aria-label="Filter opportunities">
-            <button
-              className={`phd-filter ${showLive ? "is-checked" : ""}`}
-              onClick={() => setShowLive(!showLive)}
-              aria-pressed={showLive}
-            >
-              <span className="phd-filter-box" aria-hidden="true">
-                {showLive && (
-                  <svg viewBox="0 0 20 20">
-                    <path d="M6 10.5 8.5 13 14 7" />
-                  </svg>
-                )}
-              </span>
-              Live opportunities
-            </button>
-            <button
-              className={`phd-filter ${showPast ? "is-checked" : ""}`}
-              onClick={() => setShowPast(!showPast)}
-              aria-pressed={showPast}
-            >
-              <span className="phd-filter-box" aria-hidden="true">
-                {showPast && (
-                  <svg viewBox="0 0 20 20">
-                    <path d="M6 10.5 8.5 13 14 7" />
-                  </svg>
-                )}
-              </span>
-              Past Opportunities
-            </button>
-          </div>
-          <div className="phd-list">
-            {shownOpportunities.map((item) => (
-              <article className="phd-item" key={item.title}>
-                {!item.live && <i className="grey-bg" aria-hidden="true" />}
-                <div className="phd-logo">
-                  <div className="opport-logo-box">
-                    <img src={item.logo} alt={item.alt} loading="lazy" />
-                  </div>
-                </div>
-                <div className="phd-content">
-                  <span className={`phd-status ${item.live ? "is-live" : "is-past"}`}>
-                    {item.status}
-                  </span>
-                  <div className="phd-text">
-                    <h4>{item.title}</h4>
-                    <p>{item.text}</p>
-                  </div>
-                  <LearnMore onClick={() => go("/contact")}>Learn more</LearnMore>
-                </div>
-                <div className="phd-dates">
-                  <div className="opp-date-set">
-                    <span>Date posted</span>
-                    <div className="phd-date">
-                      <i className="phd-dot" />
-                      {item.posted}
-                    </div>
-                  </div>
-                  <div className="opp-date-set">
-                    <span>Application deadline</span>
-                    <div className="phd-date">
-                      <i className="phd-dot" />
-                      {item.deadline}
-                    </div>
-                  </div>
-                </div>
-              </article>
             ))}
           </div>
         </div>
