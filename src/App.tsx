@@ -1440,6 +1440,7 @@ function StandardPage({ path }: { path: string }) {
   if (path === "/news") return <NewsPage info={info} />;
   if (path === "/contact") return <ContactPage info={info} />;
   if (path === "/opportunities") return <OpportunitiesPage />;
+  if (path === "/about") return <AboutPage info={info} />;
   if (path === "/events") return <EventsPage info={info} />;
   const items = pathways[path] || pathways["/about"];
   const intro = pageIntros[path] || pageIntros["/about"];
@@ -2167,6 +2168,226 @@ function OpportunitiesPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+      <KeySection />
+      <CTA />
+    </main>
+  );
+}
+
+// LASR /about: four mission tiles under the hero.
+const aboutTiles = [
+  {
+    title: "Connect the ecosystem",
+    text: "Bring government, academia and industry together to explore priority questions in AI and cyber security.",
+  },
+  {
+    title: "Strengthen secure practice",
+    text: "Help shape approaches organisations can use when developing or deploying AI in real settings.",
+  },
+  {
+    title: "Build shared insight",
+    text: "Support clearer understanding of AI security challenges by highlighting trends and emerging themes.",
+  },
+  {
+    title: "Support commercialisation",
+    text: "Translate research into practical solutions — surfacing and accelerating AI security capability across Africa.",
+  },
+];
+
+// LASR about security cards: image-led pillar cards stacked beside the intro.
+const securityCards = [
+  {
+    title: "Academia",
+    text: "Universities and research groups contribute scientific rigour through theory, careful experimentation and peer-reviewed methods. Interdisciplinary work connects computer science, data science, ethics, social sciences and policy to foundational and applied AI questions.",
+    image: "/images/research-collaboration.webp",
+    variant: "is-1",
+  },
+  {
+    title: "Industry",
+    text: "Technology companies and infrastructure operators build and defend digital systems in practice. Their operational experience highlights real-world threats and helps translate laboratory research into deployable capability.",
+    image: "/images/computing-research.webp",
+    variant: "is-2",
+  },
+  {
+    title: "Government",
+    text: "Public institutions define critical operational questions: how to adopt AI safely, protect essential infrastructure and regulate emerging technologies. AIRLAB works with public institutions to help answer those questions and equip the leaders who act on them.",
+    image: "/images/agentic-ai-plan-reason-act.webp",
+    variant: "is-3",
+  },
+];
+
+// Partner categories for the /about filter (LASR filters its partner list the same way).
+const partnerCategories: Record<string, "Government" | "Academia" | "Industry"> = {
+  "Cyberpro Global": "Industry",
+  "Kenya School of Government": "Government",
+  "Ministry of Information, Communications & the Digital Economy": "Government",
+  "University of Nairobi": "Academia",
+  "University of Kigali": "Academia",
+  "National Computer and Cybercrimes Coordination Centre": "Government",
+};
+
+function AboutPage({ info }: { info: PageInfo }) {
+  const [partnerFilter, setPartnerFilter] = useState<"all" | "gov" | "acad" | "ind">("all");
+  const shownPartners = hostInstitutions.filter((org) => {
+    const cat = partnerCategories[org.name];
+    if (partnerFilter === "gov") return cat === "Government";
+    if (partnerFilter === "acad") return cat === "Academia";
+    if (partnerFilter === "ind") return cat === "Industry";
+    return true;
+  });
+  const featuredResearch = frameworkDocs[0];
+  return (
+    <main>
+      <section className="pg-hero">
+        <img
+          className="pg-hero-bg"
+          src="/images/computing-research.webp"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+        />
+        <div className="container pg-hero-inner">
+          <h1>{info.title}</h1>
+        </div>
+      </section>
+      <section className="about-boxes section--small">
+        <div className="container">
+          <div className="about-hero-grid">
+            {aboutTiles.map((tile) => (
+              <div className="about-hero-tile" key={tile.title}>
+                <h2>{tile.title}</h2>
+                <p>{tile.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section--large">
+        <div className="container security-main-wrap">
+          <div className="security-left">
+            <div className="security-header">
+              <h3>About the Artificial Intelligence Research Laboratory (AIRLAB)</h3>
+              <p>
+                AI is embedded in critical systems and everyday services across Kenya's economy.
+                AIRLAB, founded by Cyberpro Global and hosted at the Kenya School of Government,{" "}
+                <strong>
+                  helps identify where risks and opportunities are emerging across Africa's AI
+                  ecosystem
+                </strong>
+                . Its purpose is to strengthen national security and economic growth by using the
+                full potential of <strong>Kenyan government, academia and industry</strong> to
+                increase national and regional AI security — enabling better detection, disruption
+                and deterrence of threats to and from AI.
+              </p>
+            </div>
+            <div className="security-bottom">
+              <p className="security-insights">AIRLAB's research insights</p>
+              <button className="lasr-btn lasr-btn--secondary" onClick={() => go("/ai-research")}>
+                Learn more
+              </button>
+            </div>
+          </div>
+          <div className="security-right">
+            {securityCards.map((card) => (
+              <article className={`security-card ${card.variant}`} key={card.title}>
+                <img
+                  className="security-card-bg"
+                  src={card.image}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                />
+                <h4>{card.title}</h4>
+                <p>{card.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section--large">
+        <div className="container discover-wrap">
+          <h3 className="discover-title">
+            The AIRLAB pillars help align activity across Africa's AI ecosystem, supporting clearer
+            understanding and more coordinated approaches to AI security.
+          </h3>
+          <button className="lasr-btn" onClick={() => go("/contact")}>
+            Contact us
+          </button>
+        </div>
+      </section>
+      <section className="section--large">
+        <div className="container">
+          <div className="prog-list-head">
+            <h3>AIRLAB Partners</h3>
+            <div className="prog-filters" role="group" aria-label="Filter partners">
+              {(
+                [
+                  ["All Partners", "all"],
+                  ["Government", "gov"],
+                  ["Academia", "acad"],
+                  ["Industry", "ind"],
+                ] as const
+              ).map(([label, value]) => (
+                <button
+                  key={value}
+                  className={`prog-filter ${partnerFilter === value ? "is-checked" : ""}`}
+                  onClick={() => setPartnerFilter(value)}
+                  aria-pressed={partnerFilter === value}
+                >
+                  <span className="prog-filter-box" aria-hidden="true" />
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="partner-list">
+            {shownPartners.map((org) => (
+              <article className="partner-item" key={org.name}>
+                <div className="phd-logo">
+                  <div className="opport-logo-box">
+                    <img src={org.src} alt={org.alt} loading="lazy" />
+                  </div>
+                </div>
+                <div className="phd-content">
+                  <span className="partner-tag">{partnerCategories[org.name]}</span>
+                  <div className="phd-text">
+                    <h4>{org.name}</h4>
+                    <p>{org.text}</p>
+                  </div>
+                  <LearnMore onClick={() => go(org.href)}>Learn more</LearnMore>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="featured-post-section">
+        <div className="container featured-block">
+          <h2>Latest Research</h2>
+          <a
+            className="about-featured-card"
+            href={featuredResearch.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div className="article-toppers">
+              <span className="partner-tag">{featuredResearch.tag}</span>
+              <span className="article-date">February 2026</span>
+            </div>
+            <div className="article-text-block">
+              <h4>{featuredResearch.title}</h4>
+              <p className="text-4lines">{featuredResearch.text}</p>
+            </div>
+            <span className="news-learn">
+              <span className="lm-copy">
+                Learn More
+                <i className="lm-underline" />
+              </span>
+              <Chevron />
+            </span>
+          </a>
         </div>
       </section>
       <KeySection />
