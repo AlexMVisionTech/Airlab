@@ -1481,6 +1481,12 @@ function ProgrammesPage() {
       "Awarded by AIRLAB to participants who meet the programme assessment standard.",
     ],
   ];
+  const why = [
+    "Leveraging Generative AI and Agentic AI in business.",
+    "Automating workflows and improving operational efficiency.",
+    "Driving smarter, data-driven business decisions.",
+    "Building future-ready leadership and AI capabilities.",
+  ];
   const coursePillars: [string, string][] = [
     [
       "Foundations of AI and Agentic AI",
@@ -1588,6 +1594,28 @@ function ProgrammesPage() {
           ))}
         </div>
       </div>
+      <section className="section">
+        <div className="container">
+          <div className="prog-head">
+            <p className="eyebrow">Why agentic AI</p>
+            <h2>The business case</h2>
+            <p>
+              Agentic AI is moving from pilots to the core of how work gets done. Leaders who master
+              it now gain four durable advantages:
+            </p>
+          </div>
+          <div className="prog-aud-grid">
+            {why.map((item) => (
+              <div className="prog-aud-item" key={item}>
+                <svg className="prog-check" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M5 10.5 8.5 14 15 6.5" />
+                </svg>
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="section prog-after-facts" id="prog-pillars">
         <div className="container">
           <div className="prog-head">
