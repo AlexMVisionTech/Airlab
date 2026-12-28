@@ -142,12 +142,20 @@ const hostInstitutions: HostInstitution[] = [
     href: "https://vc.uonbi.ac.ke/news-and-media/collaboration/uon-partners-cyberpro-global-establish-cyber-security-research-center",
   },
   {
-    src: "/images/partners/uok.webp",
-    alt: "University of Kigali",
-    name: "University of Kigali",
-    role: "Founding institution",
-    text: "UoK has launched an AI and Cybersecurity Training Centre to bridge digital skills gaps with practical expertise in emerging technologies.",
-    href: "https://uok.ac.rw/news/university-of-kigali-launches-ai-and-cybersecurity-training-centre-to-bridge-skills-gap/",
+    src: "/images/partners/daystar.webp",
+    alt: "Daystar University",
+    name: "Daystar University",
+    role: "Partner institution",
+    text: "Daystar University partners with AIRLAB to strengthen AI and cybersecurity education and research, building digital capability for Kenya's next generation of leaders.",
+    href: "https://daystar.ac.ke/",
+  },
+  {
+    src: "/images/partners/cuea.webp",
+    alt: "The Catholic University of Eastern Africa",
+    name: "The Catholic University of Eastern Africa",
+    role: "Partner institution",
+    text: "The Catholic University of Eastern Africa collaborates with AIRLAB to advance AI and cybersecurity research, innovation and values-led digital governance.",
+    href: "https://cuea.edu/",
   },
   {
     src: "/images/partners/nc4.png",
@@ -1101,7 +1109,7 @@ const foundingStory: [string, string][] = [
   ],
   [
     "Academic partnerships",
-    "The University of Nairobi and the University of Kigali collaborate with AIRLAB on cybersecurity research and AI training centres.",
+    "The University of Nairobi, Daystar University and the Catholic University of Eastern Africa collaborate with AIRLAB on AI and cybersecurity research and training.",
   ],
   [
     "Government coordination",
@@ -1132,11 +1140,6 @@ const flagshipInitiatives: { title: string; text: string; href: string }[] = [
     title: "Cyber Security Research Centre with the University of Nairobi",
     text: "A partnership between UoN and Cyberpro Global to strengthen cybersecurity research, innovation and education across Africa.",
     href: "https://vc.uonbi.ac.ke/news-and-media/collaboration/uon-partners-cyberpro-global-establish-cyber-security-research-center",
-  },
-  {
-    title: "AI & Cybersecurity Training Centre, University of Kigali",
-    text: "A regional training centre addressing digital skills gaps with practical expertise in AI and cybersecurity for students and professionals.",
-    href: "https://uok.ac.rw/news/university-of-kigali-launches-ai-and-cybersecurity-training-centre-to-bridge-skills-gap/",
   },
   {
     title: "National cyber capability with NC4",
@@ -2165,7 +2168,8 @@ const partnerCategories: Record<string, "Government" | "Academia" | "Industry"> 
   "Kenya School of Government": "Government",
   "Ministry of Information, Communications & the Digital Economy": "Government",
   "University of Nairobi": "Academia",
-  "University of Kigali": "Academia",
+  "Daystar University": "Academia",
+  "The Catholic University of Eastern Africa": "Academia",
   "National Computer and Cybercrimes Coordination Centre": "Government",
 };
 
