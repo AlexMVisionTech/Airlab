@@ -77,8 +77,8 @@
   /* Layout (LASR exact) */
   --container: 79.5rem; /* 1272px */
   --pad-global: 2rem;
-  --sec-large: 5rem; /* 80 */
-  --sec-normal: 3.5rem; /* 56 */
+  --sec-large: 8rem; /* 128: LASR padding-section-large */
+  --sec-normal: 5rem; /* 80: LASR padding-bottom-normal */
   --sec-medium: 4rem; /* 64 */
   --sec-small: 2.5rem; /* 40 */
   --radius: 4px;
@@ -97,8 +97,8 @@
     --fs-h5: 1.5rem;
     --fs-h6: 1.25rem;
     --fs-xl: 1.25rem;
-    --sec-large: 3.5rem;
-    --sec-normal: 2.5rem;
+    --sec-large: 5rem;
+    --sec-normal: 3rem;
     --sec-medium: 3rem;
     --pad-global: 1.5rem;
   }
@@ -115,8 +115,8 @@
     --fs-xl: 1rem;
     --fs-large: 1rem;
     --fs-medium: 1rem;
-    --sec-large: 3rem;
-    --sec-normal: 2.5rem;
+    --sec-large: 4.75rem;
+    --sec-normal: 3rem;
     --sec-medium: 3rem;
   }
 }
@@ -373,8 +373,6 @@
   background: var(--white);
   text-align: center;
   padding-block: var(--sec-large);
-  /* Statement nudged further from the hero per user request */
-  padding-top: calc(var(--sec-large) + 3rem);
 }
 .words h2 {
   max-width: 50rem;
@@ -1112,7 +1110,7 @@
   color: var(--white);
   position: relative;
   overflow: clip;
-  padding-block: var(--sec-normal);
+  padding-block: var(--sec-large);
 }
 .key-container {
   display: flex;
@@ -1212,7 +1210,11 @@
 /* ===== Newsletter CTA: deep blue card over full-bleed photo ===== */
 .cta-section {
   background: var(--white);
-  padding-block: var(--sec-large);
+  /* Small top pad: the section above (key band) already carries
+     LASR's 128px bottom padding, so the card follows at the same
+     rhythm without doubling the whitespace. */
+  padding-top: var(--sec-small);
+  padding-bottom: var(--sec-normal);
 }
 .cta-card {
   position: relative;
