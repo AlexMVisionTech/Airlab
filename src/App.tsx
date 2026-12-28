@@ -298,22 +298,6 @@ const frameworkDocs = [
   },
 ];
 
-// "What we offer" highlights from the AIRLAB careers page.
-const workOffers = [
-  {
-    title: "Collaborative research culture",
-    text: "A collaborative, research-focused environment where ideas are encouraged, experimentation is valued, and learning never stops.",
-  },
-  {
-    title: "Cutting-edge challenges",
-    text: "Opportunities to work on cutting-edge AI challenges with exposure to interdisciplinary and real-world projects.",
-  },
-  {
-    title: "A connected ecosystem",
-    text: "Strong links with academia, industry, and public institutions — backed by a culture that values diversity, inclusion, and ethical innovation.",
-  },
-];
-
 function Chevron() {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true" className="lm-chevron">
@@ -523,15 +507,23 @@ function InstitutionsStrip({ heading = "Our partners." }: { heading?: string }) 
 }
 
 // A news card with a full-bleed photo, used on the home and news pages.
-function NewsCard({ item, lead = false }: { item: Insight; lead?: boolean }) {
+function NewsCard({
+  item,
+  lead = false,
+  photo = true,
+}: {
+  item: Insight;
+  lead?: boolean;
+  photo?: boolean;
+}) {
   return (
     <a
       href={item.href}
       target="_blank"
       rel="noreferrer"
-      className={`news-card news-card--photo ${lead ? "is-lead" : ""}`}
+      className={`news-card ${photo ? "news-card--photo" : "news-card--text"} ${lead ? "is-lead" : ""}`}
     >
-      <img className="news-photo" src={item.image} alt={item.imageAlt} loading="lazy" />
+      {photo && <img className="news-photo" src={item.image} alt={item.imageAlt} loading="lazy" />}
       <div className="news-toppers">
         <span className="news-tag">{item.category}</span>
         <span className="news-date">{item.date}</span>
@@ -577,16 +569,22 @@ function Home() {
   return (
     <main>
       <section className="hero">
-        <div className="hero-media">
-          <img
-            src="/images/airlab-hero.png"
-            alt="African AI researchers collaborating in a computing laboratory"
-          />
-        </div>
-        <div className="hero-shade" />
-        <div className="hero-grid">
-          <div className="hero-content">
+        <div className="hero-top">
+          <div className="hero-top-bg">
+            <img
+              src="/images/airlab-hero.png"
+              alt="African AI researchers collaborating in a computing laboratory"
+            />
+          </div>
+          <div className="container hero-top-inner">
             <HeroTitle />
+          </div>
+        </div>
+        <div className="hero-strip">
+          <div className="hero-strip-bg">
+            <img src="/images/computing-research.webp" alt="" aria-hidden="true" loading="lazy" />
+          </div>
+          <div className="container">
             <div className="hero-cards">
               <div className="hero-card fade-item" style={{ animationDelay: "0.75s" }}>
                 Cutting-edge research
@@ -603,20 +601,14 @@ function Home() {
       </section>
       <section className="words section">
         <div className="container">
-          <h2>The AI &amp; cybersecurity research laboratory.</h2>
-          <p className="words-copy">
-            The Artificial Intelligence Research Laboratory (AIRLAB), hosted at the Kenya School of
-            Government, is a collaborative research and innovation institution by Cyberpro Global.
-            We unite government, universities, industry and international research institutions to
-            advance trustworthy AI, strengthen national cybersecurity resilience, build
-            public-sector capability and translate scientific research into practical solutions for
-            Africa. We serve as a global hub for research and evidence led action on inclusive and
-            equitable approaches to the use and governance of AI technologies.
-          </p>
+          <h2>
+            The Artificial Intelligence Research Laboratory (AIRLAB) brings together government,
+            academia and industry to advance Africa's leadership in AI and cybersecurity research.
+          </h2>
         </div>
       </section>
       <div className="dotted-wrap">
-        <InstitutionsStrip />
+        <InstitutionsStrip heading="Partners" />
         <section className="pillars section">
           <div className="container">
             <h3>AIRLAB pillars</h3>
@@ -634,30 +626,6 @@ function Home() {
           </div>
         </section>
       </div>
-      <section className="split-feature section">
-        <div className="container split-grid">
-          <div className="split-image">
-            <img
-              className="img-fit"
-              src="/images/agentic-ai-plan-reason-act.webp"
-              alt="Agentic AI plan, reason, act artwork for AIRLAB executive education"
-              loading="lazy"
-            />
-          </div>
-          <div className="split-copy">
-            <p className="eyebrow">Executive education</p>
-            <h2>Agentic AI for Leaders. A one-week executive programme.</h2>
-            <p>
-              The Executive Certificate in Agentic AI for Leaders equips senior professionals to
-              direct AI adoption, governance and enterprise transformation with no coding required.
-              Live masterclasses, applied projects and a hands-on capstone included.
-            </p>
-            <button className="lasr-btn" onClick={() => go("/programmes")}>
-              Explore the programme
-            </button>
-          </div>
-        </div>
-      </section>
       <section className="areas section">
         <div className="container">
           <h3>Research areas</h3>
@@ -762,41 +730,6 @@ function Home() {
               </button>
             </div>
           </div>
-          <div className="ri-bottom">
-            <p>
-              By fostering a trusted ecosystem for collaboration, AIRLAB aims to protect Kenya’s
-              critical infrastructure while unlocking the full economic potential of safe, secure
-              Artificial Intelligence across the continent.
-            </p>
-            <LearnMore light onClick={() => go("/ai-research")} />
-          </div>
-        </div>
-      </section>
-      <section className="lo-section section">
-        <div className="container">
-          <div className="lo-head">
-            <h3>Working at AIRLAB</h3>
-            <p>Driven by curiosity, collaboration, and impact.</p>
-          </div>
-          <div className="lo-grid">
-            {workOffers.map((item) => (
-              <article className="lo-card" key={item.title}>
-                <div className="lo-body">
-                  <h4>{item.title}</h4>
-                  <p>{item.text}</p>
-                </div>
-                <div className="lo-learn">
-                  <LearnMore onClick={() => go("/careers")} />
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="lo-bottom">
-            <p>Explore what it means to work at AIRLAB</p>
-            <button className="lasr-btn" onClick={() => go("/careers")}>
-              View careers
-            </button>
-          </div>
         </div>
       </section>
       <section className="news-section section">
@@ -813,8 +746,8 @@ function Home() {
             />
           </div>
           <div className="news-grid">
-            {sortedNews.slice(0, 4).map((item, i) => (
-              <NewsCard key={item.title} item={item} lead={i === 0} />
+            {sortedNews.slice(0, 4).map((item) => (
+              <NewsCard key={item.title} item={item} photo={false} />
             ))}
           </div>
           <div className="news-end">
