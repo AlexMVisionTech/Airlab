@@ -1397,6 +1397,9 @@
 }
 .pg-hero-inner {
   position: relative;
+  /* Above the .pg-hero::after scrim: without this the overlay paints
+     over the hero text and whites it out. */
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
