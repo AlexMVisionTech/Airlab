@@ -77,10 +77,10 @@
   /* Layout (LASR exact) */
   --container: 79.5rem; /* 1272px */
   --pad-global: 2rem;
-  --sec-large: 8rem; /* 128 */
-  --sec-normal: 5rem; /* 80 */
-  --sec-medium: 5.8125rem; /* 93 */
-  --sec-small: 3rem; /* 48 */
+  --sec-large: 5rem; /* 80 */
+  --sec-normal: 3.5rem; /* 56 */
+  --sec-medium: 4rem; /* 64 */
+  --sec-small: 2.5rem; /* 40 */
   --radius: 4px;
   --header-h: 76px;
 
@@ -97,9 +97,9 @@
     --fs-h5: 1.5rem;
     --fs-h6: 1.25rem;
     --fs-xl: 1.25rem;
-    --sec-large: 5rem;
-    --sec-normal: 3rem;
-    --sec-medium: 4rem;
+    --sec-large: 3.5rem;
+    --sec-normal: 2.5rem;
+    --sec-medium: 3rem;
     --pad-global: 1.5rem;
   }
 }
@@ -115,9 +115,9 @@
     --fs-xl: 1rem;
     --fs-large: 1rem;
     --fs-medium: 1rem;
-    --sec-large: 4.75rem;
-    --sec-normal: 3rem;
-    --sec-medium: 4rem;
+    --sec-large: 3rem;
+    --sec-normal: 2.5rem;
+    --sec-medium: 3rem;
   }
 }
 
@@ -353,14 +353,14 @@
   color: white;
   max-width: 20ch;
   text-wrap: balance;
-  margin: 0 0 3rem;
+  margin: 0 0 2rem;
 }
 /* LASR hero cards: bg #023b51, radius 4px, 20px white text */
 .hero-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
-  padding-block: 3rem;
+  padding-block: 2rem;
 }
 .hero-card {
   background: var(--navy);
@@ -501,7 +501,7 @@
   padding-block: var(--sec-large);
 }
 .pillars h3 {
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 .pillar-grid,
 .opp-grid {
@@ -533,7 +533,7 @@
   color: var(--almost-black);
 }
 .lm-row {
-  margin-top: 4rem;
+  margin-top: 2.5rem;
 }
 
 /* Button link: text + animated underline + chevron (LASR exact) */
@@ -593,7 +593,7 @@
   padding-bottom: var(--sec-large);
 }
 .areas h3 {
-  margin-bottom: 4rem;
+  margin-bottom: 2.5rem;
 }
 .areas-grid {
   display: grid;
