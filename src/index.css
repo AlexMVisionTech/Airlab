@@ -264,6 +264,7 @@
   padding: 0;
   background: none;
   font: 600 var(--fs-body)/1.2 var(--font-sans);
+  text-transform: uppercase;
   color: var(--white);
   cursor: pointer;
   white-space: nowrap;
