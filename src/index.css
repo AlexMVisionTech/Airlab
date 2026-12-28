@@ -82,7 +82,7 @@
   --sec-medium: 4rem; /* 64 */
   --sec-small: 2.5rem; /* 40 */
   --radius: 4px;
-  --header-h: 76px;
+  --header-h: 84px;
 
   --font-sans: "Lato", Arial, sans-serif;
 }
@@ -250,7 +250,7 @@
 }
 .brand-logo {
   display: block;
-  height: 54px;
+  height: 60px;
   width: auto;
 }
 .main-nav {
@@ -1290,7 +1290,7 @@
   flex-wrap: wrap;
 }
 .footer-brand .brand-logo {
-  height: 54px;
+  height: 60px;
 }
 .footer-columns {
   display: grid;
@@ -2742,16 +2742,16 @@ button:focus-visible {
     font-size: 14px;
   }
   .brand-logo {
-    height: 48px;
+    height: 54px;
   }
 }
 /* Mobile header: slide-down panel (LASR mobile menu: white panel, dark links) */
 @media (max-width: 960px) {
   :root {
-    --header-h: 64px;
+    --header-h: 70px;
   }
   .brand-logo {
-    height: 42px;
+    height: 46px;
   }
   .menu-toggle {
     display: block;
