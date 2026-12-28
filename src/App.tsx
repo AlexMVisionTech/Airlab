@@ -342,18 +342,6 @@ function LearnMore({
   );
 }
 
-function Arrow({ down = false }: { down?: boolean }) {
-  return down ? (
-    <svg viewBox="0 0 12 8" aria-hidden="true">
-      <path d="m1 1 5 5 5-5" />
-    </svg>
-  ) : (
-    <svg viewBox="0 0 18 18" aria-hidden="true">
-      <path d="M3 15 15 3M6 3h9v9" />
-    </svg>
-  );
-}
-
 function go(path: string) {
   if (path.startsWith("http")) {
     window.open(path, "_blank", "noopener,noreferrer");
@@ -400,11 +388,7 @@ function SortDropdown({
   ];
   return (
     <div className={`sort ${open ? "is-open" : ""}`}>
-      <button
-        className="sort-btn"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-      >
+      <button className="sort-btn" onClick={() => setOpen(!open)} aria-expanded={open}>
         Sort by: {field === "date" ? "Date" : "Name"}
         <svg viewBox="0 0 20 20" aria-hidden="true" className="sort-chevron">
           <path d="M9.99992 12.4992 6.46436 8.9637 7.64287 7.78516 9.99992 10.1422 12.3569 7.78516 13.5354 8.9637 9.99992 12.4992Z" />
@@ -412,18 +396,12 @@ function SortDropdown({
       </button>
       {open && (
         <>
-          <button
-            className="sort-backdrop"
-            onClick={() => setOpen(false)}
-            aria-hidden="true"
-          />
+          <button className="sort-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
           <div className="sort-menu">
             {options.map(([label, optField, optAsc]) => (
               <button
                 key={label}
-                className={`sort-option ${
-                  field === optField && asc === optAsc ? "is-sorted" : ""
-                }`}
+                className={`sort-option ${field === optField && asc === optAsc ? "is-sorted" : ""}`}
                 onClick={() => {
                   onSort(optField, optAsc);
                   setOpen(false);
@@ -448,25 +426,13 @@ function SortDropdown({
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <button className="brand" onClick={() => go("/")} aria-label="AIRLAB home">
-      <img
-        className="brand-logo"
-        src={light ? airwhiteLogo : airlabLogo}
-        alt="AIRLAB"
-      />
+      <img className="brand-logo" src={light ? airwhiteLogo : airlabLogo} alt="AIRLAB" />
     </button>
   );
 }
 
-function Header({ transparent = false }: { transparent?: boolean }) {
+function Header({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  const hero = transparent && !scrolled;
   const nav: [string, string][] = [
     ["Research", "/ai-research"],
     ["Programmes", "/programmes"],
@@ -480,12 +446,16 @@ function Header({ transparent = false }: { transparent?: boolean }) {
     go(href);
   };
   return (
-    <header className={`site-header ${hero ? "is-hero" : ""}`}>
+    <header className="site-header">
       <div className="header-inner">
-        <Logo light={hero} />
+        <Logo light />
         <nav className={`main-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
           {nav.map(([label, href]) => (
-            <button className="nav-link" key={href} onClick={() => navigate(href)}>
+            <button
+              className={`nav-link ${path === href ? "is-current" : ""}`}
+              key={href}
+              onClick={() => navigate(href)}
+            >
               {label}
             </button>
           ))}
@@ -561,12 +531,7 @@ function NewsCard({ item, lead = false }: { item: Insight; lead?: boolean }) {
       rel="noreferrer"
       className={`news-card news-card--photo ${lead ? "is-lead" : ""}`}
     >
-      <img
-        className="news-photo"
-        src={item.image}
-        alt={item.imageAlt}
-        loading="lazy"
-      />
+      <img className="news-photo" src={item.image} alt={item.imageAlt} loading="lazy" />
       <div className="news-toppers">
         <span className="news-tag">{item.category}</span>
         <span className="news-date">{item.date}</span>
@@ -592,17 +557,6 @@ function Home() {
   const [openArea, setOpenArea] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const [slide, setSlide] = useState(0);
-  const heroRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const onScroll = () => {
-      const el = heroRef.current;
-      if (el) el.style.setProperty("--hero-scroll", String(Math.min(window.scrollY, 900)));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
   const sortedNews = sortItems(insights, sortField, sortAsc, (item) =>
     new Date(item.date).getTime(),
   );
@@ -622,7 +576,7 @@ function Home() {
   };
   return (
     <main>
-      <section className="hero" ref={heroRef}>
+      <section className="hero">
         <div className="hero-media">
           <img
             src="/images/airlab-hero.png"
@@ -630,33 +584,19 @@ function Home() {
           />
         </div>
         <div className="hero-shade" />
-        <div className="hero-aurora" aria-hidden="true">
-          <i />
-          <i />
-        </div>
         <div className="hero-grid">
           <div className="hero-content">
             <HeroTitle />
-            <p className="hero-copy fade-item" style={{ animationDelay: "0.75s" }}>
-              Artificial Intelligence represents a transformative opportunity for Kenya and the
-              wider continent. However, its full potential from fintech to agriculture will only
-              be unlocked through adoption at scale.
-            </p>
-            <div className="button-row">
-              <button
-                className="button button-light fade-item"
-                style={{ animationDelay: "0.85s" }}
-                onClick={() => go("/about")}
-              >
-                Discover AIRLAB <Arrow />
-              </button>
-              <button
-                className="button button-ghost fade-item"
-                style={{ animationDelay: "0.95s" }}
-                onClick={() => go("/ai-research")}
-              >
-                Explore our research <Arrow />
-              </button>
+            <div className="hero-cards">
+              <div className="hero-card fade-item" style={{ animationDelay: "0.75s" }}>
+                Cutting-edge research
+              </div>
+              <div className="hero-card fade-item" style={{ animationDelay: "0.85s" }}>
+                Real-world innovation
+              </div>
+              <div className="hero-card fade-item" style={{ animationDelay: "0.95s" }}>
+                Public-private collaboration
+              </div>
             </div>
           </div>
         </div>
@@ -667,11 +607,11 @@ function Home() {
           <p className="words-copy">
             The Artificial Intelligence Research Laboratory (AIRLAB), hosted at the Kenya School of
             Government, is a collaborative research and innovation institution by Cyberpro Global.
-            We unite government, universities, industry and international research
-            institutions to advance trustworthy AI, strengthen national cybersecurity resilience,
-            build public-sector capability and translate scientific research into practical
-            solutions for Africa. We serve as a global hub for research and evidence led action on
-            inclusive and equitable approaches to the use and governance of AI technologies.
+            We unite government, universities, industry and international research institutions to
+            advance trustworthy AI, strengthen national cybersecurity resilience, build
+            public-sector capability and translate scientific research into practical solutions for
+            Africa. We serve as a global hub for research and evidence led action on inclusive and
+            equitable approaches to the use and governance of AI technologies.
           </p>
         </div>
       </section>
@@ -689,9 +629,7 @@ function Home() {
               ))}
             </div>
             <div className="lm-row">
-              <LearnMore onClick={() => go("/network")}>
-                Learn more about AIRLAB pillars
-              </LearnMore>
+              <LearnMore onClick={() => go("/network")}>Learn more about AIRLAB pillars</LearnMore>
             </div>
           </div>
         </section>
@@ -711,8 +649,8 @@ function Home() {
             <h2>Agentic AI for Leaders. A one-week executive programme.</h2>
             <p>
               The Executive Certificate in Agentic AI for Leaders equips senior professionals to
-              direct AI adoption, governance and enterprise transformation with no coding
-              required. Live masterclasses, applied projects and a hands-on capstone included.
+              direct AI adoption, governance and enterprise transformation with no coding required.
+              Live masterclasses, applied projects and a hands-on capstone included.
             </p>
             <button className="lasr-btn" onClick={() => go("/programmes")}>
               Explore the programme
@@ -781,11 +719,7 @@ function Home() {
           >
             <div className="ri-track">
               {frameworkDocs.map((item) => (
-                <button
-                  className="ri-card"
-                  key={item.title}
-                  onClick={() => go(item.href)}
-                >
+                <button className="ri-card" key={item.title} onClick={() => go(item.href)}>
                   <span className="ri-tag">{item.tag}</span>
                   <div className="ri-body">
                     <h4>{item.title}</h4>
@@ -1334,7 +1268,13 @@ function extraSection(path: string) {
           </div>
           <div className="news-grid">
             {frameworkDocs.map((doc) => (
-              <a className="news-card" href={doc.href} target="_blank" rel="noreferrer" key={doc.title}>
+              <a
+                className="news-card"
+                href={doc.href}
+                target="_blank"
+                rel="noreferrer"
+                key={doc.title}
+              >
                 <div className="news-toppers">
                   <span className="news-tag">{doc.tag}</span>
                   <span className="news-date">PDF</span>
@@ -1443,7 +1383,13 @@ function extraSection(path: string) {
           </div>
           <div className="tiles-grid">
             {flagshipInitiatives.map((item, i) => (
-              <a className="tile" key={item.title} href={item.href} target="_blank" rel="noreferrer">
+              <a
+                className="tile"
+                key={item.title}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <span>0{i + 1}</span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
@@ -1577,18 +1523,12 @@ function ProgrammesPage() {
       "Online + live masterclasses",
       "Self-paced learning combined with live sessions led by industry experts.",
     ],
-    [
-      "4–5 hours per week",
-      "Designed around the schedules of senior professionals.",
-    ],
+    ["4–5 hours per week", "Designed around the schedules of senior professionals."],
     [
       "No-code experience",
       "Built for technical and non-technical leaders alike. No coding required.",
     ],
-    [
-      "4 applied projects",
-      "Real-world agentic AI scenarios that anchor learning in practice.",
-    ],
+    ["4 applied projects", "Real-world agentic AI scenarios that anchor learning in practice."],
     [
       "Certificate of completion",
       "Awarded by AIRLAB to participants who meet the programme assessment standard.",
@@ -1621,18 +1561,9 @@ function ProgrammesPage() {
     "Public-sector leaders advancing responsible AI adoption across institutions",
   ];
   const journey: [string, string][] = [
-    [
-      "Orientation",
-      "Meet your cohort and get comfortable with the learning platform and tools.",
-    ],
-    [
-      "Self-paced modules",
-      "High-quality recorded lectures you can revisit at any time.",
-    ],
-    [
-      "Live masterclasses",
-      "Industry experts on leadership in the age of autonomous agents.",
-    ],
+    ["Orientation", "Meet your cohort and get comfortable with the learning platform and tools."],
+    ["Self-paced modules", "High-quality recorded lectures you can revisit at any time."],
+    ["Live masterclasses", "Industry experts on leadership in the age of autonomous agents."],
     [
       "Doubt-clearing sessions",
       "Weekly live sessions to clarify concepts and deepen understanding.",
@@ -1655,18 +1586,12 @@ function ProgrammesPage() {
     "Turn agentic AI initiatives into measurable business value",
   ];
   const steps: [string, string][] = [
-    [
-      "Enquire",
-      "Send your details through the contact page and receive the full programme brief.",
-    ],
+    ["Enquire", "Send your details through the contact page and receive the full programme brief."],
     [
       "Consultation",
       "A short conversation with the AIRLAB programme team to confirm fit and expectations.",
     ],
-    [
-      "Register",
-      "Confirm your place in the upcoming cohort and begin your orientation week.",
-    ],
+    ["Register", "Confirm your place in the upcoming cohort and begin your orientation week."],
   ];
   return (
     <main>
@@ -1825,7 +1750,6 @@ function ProgrammesPage() {
   );
 }
 
-
 function ReportsPage({ info }: { info: PageInfo }) {
   const docs = [
     [
@@ -1890,17 +1814,8 @@ function NewsPage({ info }: { info: PageInfo }) {
       <section className="section">
         <div className="container featured-block">
           <h2>Featured</h2>
-          <a
-            className="featured-card"
-            href={featured.href}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <img
-              className="news-photo"
-              src={featured.image}
-              alt={featured.imageAlt}
-            />
+          <a className="featured-card" href={featured.href} target="_blank" rel="noreferrer">
+            <img className="news-photo" src={featured.image} alt={featured.imageAlt} />
             <div className="news-toppers">
               <span className="news-tag">{featured.category}</span>
               <span className="news-date">{featured.date}</span>
@@ -1969,9 +1884,9 @@ function OpportunitiesPage({ info }: { info: PageInfo }) {
             <h3>Working at AIRLAB</h3>
             <p>
               At AIRLAB (Artificial Intelligence Research Laboratory), we are driven by curiosity,
-              collaboration, and impact. Our people are at the heart of our research — exploring
-              new ideas, pushing boundaries, and shaping the future of artificial intelligence in
-              ways that are responsible, ethical, and meaningful.
+              collaboration, and impact. Our people are at the heart of our research — exploring new
+              ideas, pushing boundaries, and shaping the future of artificial intelligence in ways
+              that are responsible, ethical, and meaningful.
             </p>
           </div>
           <div className="offer-grid">
@@ -2033,8 +1948,8 @@ function EventsPage({ info }: { info: PageInfo }) {
                     <p>
                       International Conference on Policy, Strategy &amp; Capacity Building. Over
                       four days, delegates engage with insights spanning cybersecurity automation,
-                      AI governance, data trust, post-quantum cryptography, agentic AI, robotics
-                      and the skills organisations need to build next.
+                      AI governance, data trust, post-quantum cryptography, agentic AI, robotics and
+                      the skills organisations need to build next.
                     </p>
                   </div>
                   <LearnMore onClick={() => go("https://www.cyberweekafrica.com/")}>
@@ -2059,11 +1974,10 @@ function EventsPage({ info }: { info: PageInfo }) {
                     <h4>Cyberweek Africa 2026</h4>
                     <p>
                       The 2026 convening brought together cybersecurity leaders, policymakers,
-                      industry, academia and practitioners at the Kenyatta International
-                      Convention Centre (KICC), Nairobi. Delegates engaged with insights spanning
-                      cybersecurity automation, AI governance, data trust, post-quantum
-                      cryptography, agentic AI, robotics and the skills organisations need to
-                      build next.
+                      industry, academia and practitioners at the Kenyatta International Convention
+                      Centre (KICC), Nairobi. Delegates engaged with insights spanning cybersecurity
+                      automation, AI governance, data trust, post-quantum cryptography, agentic AI,
+                      robotics and the skills organisations need to build next.
                     </p>
                   </div>
                   <LearnMore onClick={() => go("https://www.cyberweekafrica.com/")}>
@@ -2243,8 +2157,8 @@ function Footer() {
       <div className="container footer-divider" />
       <div className="container footer-bottom">
         <span>
-          © {new Date().getFullYear()} AIRLAB. An initiative of Cyberpro Global. All
-          rights reserved.
+          © {new Date().getFullYear()} AIRLAB. An initiative of Cyberpro Global. All rights
+          reserved.
         </span>
         <div className="footer-legal">
           <button onClick={() => go("/reports")}>Privacy Policy</button>
@@ -2273,7 +2187,7 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header transparent={path === "/"} />
+      <Header path={path} />
       <div id="main">{path === "/" ? <Home /> : <StandardPage path={path} />}</div>
       <Footer />
     </>
