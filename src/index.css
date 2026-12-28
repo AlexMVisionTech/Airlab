@@ -844,15 +844,6 @@
   color: var(--light-blue);
 }
 
-/* LASR alv2 text news card (home): min-height 22rem, 18px 2-line clamp */
-.news-card--text {
-  min-height: 22rem;
-}
-.news-card--text .news-body p {
-  font-size: var(--fs-medium);
-  -webkit-line-clamp: 2;
-}
-
 .lo-bottom {
   display: flex;
   flex-direction: column;

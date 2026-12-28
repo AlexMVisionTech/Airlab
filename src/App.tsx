@@ -764,7 +764,7 @@ function Home() {
           </div>
           <div className="news-grid">
             {sortedNews.slice(0, 4).map((item) => (
-              <NewsCard key={item.title} item={item} photo={false} />
+              <NewsCard key={item.title} item={item} />
             ))}
           </div>
           <div className="news-end">
