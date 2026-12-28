@@ -372,6 +372,8 @@
   background: var(--white);
   text-align: center;
   padding-block: var(--sec-large);
+  /* Statement nudged further from the hero per user request */
+  padding-top: calc(var(--sec-large) + 3rem);
 }
 .words h2 {
   max-width: 50rem;
